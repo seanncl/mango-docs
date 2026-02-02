@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Builder Part II - PRD</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --success: #16a34a;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-600: #4b5563;
+            --gray-800: #1f2937;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-800);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: var(--gray-50);
+        }
+        h1 { color: var(--primary); border-bottom: 3px solid var(--primary); padding-bottom: 0.5rem; }
+        h2 { color: var(--gray-800); margin-top: 2rem; border-bottom: 2px solid var(--gray-200); padding-bottom: 0.5rem; }
+        h3 { color: var(--primary); margin-top: 1.5rem; }
+        .overview { background: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .phase { background: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .phase-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+        .phase-badge { background: var(--primary); color: white; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 600; }
+        .story { border: 1px solid var(--gray-200); border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem; background: var(--gray-50); }
+        .story-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
+        .story-id { font-weight: 700; color: var(--primary); font-size: 1rem; }
+        .story-title { font-weight: 600; color: var(--gray-800); font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .story-desc { color: var(--gray-600); margin-bottom: 1rem; }
+        .priority { background: var(--gray-200); color: var(--gray-600); padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+        .section-label { font-weight: 600; color: var(--gray-800); margin-top: 1rem; margin-bottom: 0.5rem; font-size: 0.875rem; }
+        .criteria-list { list-style: none; padding: 0; margin: 0; }
+        .criteria-list li { padding: 0.4rem 0; padding-left: 1.5rem; position: relative; font-size: 0.9rem; }
+        .criteria-list li::before { content: "☐"; position: absolute; left: 0; color: var(--gray-600); }
+        .files-list { list-style: none; padding: 0; margin: 0; }
+        .files-list li { padding: 0.25rem 0; font-family: 'Monaco', 'Menlo', monospace; font-size: 0.8rem; color: var(--gray-600); }
+        .files-list li.new::after { content: " (NEW)"; color: var(--success); font-weight: 600; }
+        .value-tag { background: #dbeafe; color: var(--primary); padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.8rem; display: inline-block; margin-top: 0.5rem; }
+        .ai-tag { background: #fef3c7; color: var(--warning); padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.8rem; display: inline-block; margin-top: 0.5rem; margin-left: 0.5rem; }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--gray-200); }
+        th { background: var(--gray-100); font-weight: 600; }
+        .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1rem 0; }
+        .summary-card { background: white; padding: 1rem; border-radius: 8px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .summary-number { font-size: 2rem; font-weight: 700; color: var(--primary); }
+        .summary-label { color: var(--gray-600); font-size: 0.875rem; }
+        .notes { background: #fffbeb; border-left: 4px solid var(--warning); padding: 0.75rem; margin-top: 0.75rem; font-size: 0.875rem; }
+    </style>
+</head>
+<body>
+    <h1>🎯 Ticket Builder Part II</h1>
+    <p style="font-size: 1.25rem; color: var(--gray-600);">Salon Operations Excellence + AI Foundation</p>
+
+    <div class="overview">
+        <h2 style="margin-top: 0;">Overview</h2>
+        <div class="summary-grid">
+            <div class="summary-card">
+                <div class="summary-number">30</div>
+                <div class="summary-label">Total Stories</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-number">6</div>
+                <div class="summary-label">Phases</div>
+            </div>
+            <div class="summary-card">
+                <div class="summary-number">100-150h</div>
+                <div class="summary-label">Est. Effort</div>
+            </div>
+        </div>
+        <p><strong>Scope:</strong> TicketBuilder manages the client journey from check-in to ready-for-checkout. Payment/POS is a separate module.</p>
+        <p><strong>Design Philosophy:</strong> Operations-first, AI-first foundation, value-driven features</p>
+    </div>
+
+    <!-- Phase 1: AI Foundation -->
+    <div class="phase">
+        <div class="phase-header">
+            <span class="phase-badge">Phase 1</span>
+            <h2 style="margin: 0; border: none;">AI Foundation Infrastructure (4 stories)</h2>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-101</span>
+                    <div class="story-title">Create checkout event tracking system</div>
+                </div>
+                <span class="priority">Priority 1</span>
+            </div>
+            <div class="story-desc">Build event tracking infrastructure to capture all checkout interactions for AI training data.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Create useCheckoutAnalytics hook with trackEvent(eventType, payload) function</li>
+                <li>Track events: service_added, service_removed, client_selected, staff_assigned, payment_started, checkout_completed</li>
+                <li>Each event includes: timestamp, ticketId, userId, deviceId, sessionId</li>
+                <li>Events stored in IndexedDB with async batch upload to Supabase checkout_events table</li>
+                <li>Privacy-aware: no PII in event payloads (use IDs only)</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/hooks/useCheckoutAnalytics.ts</li>
+                <li class="new">apps/store-app/src/services/analyticsService.ts</li>
+                <li class="new">apps/store-app/src/db/analyticsDB.ts</li>
+            </ul>
+            <span class="ai-tag">🤖 AI: Training data for recommendations, staff assignment, abandonment prediction</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-102</span>
+                    <div class="story-title">Add AI suggestion hook infrastructure</div>
+                </div>
+                <span class="priority">Priority 2</span>
+            </div>
+            <div class="story-desc">Create a hook system where AI can inject suggestions without coupling to specific AI implementations.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Create useAISuggestions hook with pluggable suggestion providers</li>
+                <li>Interface: { type, confidence, data, onAccept, onDismiss }</li>
+                <li>Provider interface allows swapping AI backends (local rules, cloud ML, LLM)</li>
+                <li>Default provider uses rule-based suggestions (non-AI fallback)</li>
+                <li>Suggestions queue with priority and deduplication</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/hooks/useAISuggestions.ts</li>
+                <li class="new">apps/store-app/src/services/ai/suggestionProvider.ts</li>
+                <li class="new">apps/store-app/src/services/ai/ruleBasedProvider.ts</li>
+            </ul>
+            <span class="ai-tag">🤖 AI: Foundation for all AI features</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-103</span>
+                    <div class="story-title">Implement smart service recommendations</div>
+                </div>
+                <span class="priority">Priority 3</span>
+            </div>
+            <div class="story-desc">Use client history and current ticket context to suggest relevant services.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Analyze client's past services (last 6 months)</li>
+                <li>Suggest frequently purchased add-ons for selected services</li>
+                <li>Show "Clients who got X also got Y" suggestions</li>
+                <li>Display suggestion card in service selection with accept/dismiss</li>
+                <li>Track accept/dismiss rates for model improvement</li>
+                <li>Use mango-designer skill for suggestion card UI</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/ServiceSuggestionCard.tsx</li>
+                <li class="new">apps/store-app/src/services/ai/serviceRecommender.ts</li>
+                <li>apps/store-app/src/components/checkout/ServiceGrid.tsx</li>
+            </ul>
+            <span class="value-tag">💰 Increase average ticket value</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-104</span>
+                    <div class="story-title">Add smart staff assignment suggestions</div>
+                </div>
+                <span class="priority">Priority 4</span>
+            </div>
+            <div class="story-desc">Suggest optimal staff based on client preferences, staff skills, and current workload.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Integrate with existing smartAutoAssign.ts logic</li>
+                <li>Show suggestion when client has preferred staff from history</li>
+                <li>Warn if preferred staff is busy with alternative suggestion</li>
+                <li>Factor in: client history (40%), staff specialization (30%), current load (30%)</li>
+                <li>Display as subtle prompt, not blocking dialog</li>
+                <li>Track acceptance rate for model tuning</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/StaffSuggestionBanner.tsx</li>
+                <li>apps/store-app/src/utils/smartAutoAssign.ts (enhance)</li>
+                <li>apps/store-app/src/components/checkout/StaffGridView.tsx</li>
+            </ul>
+            <span class="value-tag">😊 Improve client satisfaction</span>
+        </div>
+    </div>
+
+    <!-- Phase 2: Client Journey -->
+    <div class="phase">
+        <div class="phase-header">
+            <span class="phase-badge">Phase 2</span>
+            <h2 style="margin: 0; border: none;">Client Journey Operations (6 stories)</h2>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-105</span>
+                    <div class="story-title">Quick check-in with client recognition</div>
+                </div>
+                <span class="priority">Priority 5</span>
+            </div>
+            <div class="story-desc">Instant client identification when they arrive - by name, phone, or appointment.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>"Check In" button on front desk shows today's appointments first</li>
+                <li>Search by partial name or last 4 digits of phone</li>
+                <li>Show client photo, name, and appointment details on match</li>
+                <li>One-tap to start their ticket with pre-filled services</li>
+                <li>For walk-ins, show recent clients first</li>
+                <li>Track check-in time for wait time calculations</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/QuickCheckIn.tsx</li>
+                <li>apps/store-app/src/components/checkout/TicketPanel.tsx</li>
+                <li class="new">apps/store-app/src/components/checkout/hooks/useCheckInFlow.ts</li>
+            </ul>
+            <span class="value-tag">⚡ Check-in: 30s → 5s</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-106</span>
+                    <div class="story-title">Client preferences and history recall</div>
+                </div>
+                <span class="priority">Priority 6</span>
+            </div>
+            <div class="story-desc">Instantly surface what staff need to know about this client.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Show client preferences banner: allergies, styling preferences, past issues</li>
+                <li>Display last 3 visits with services performed</li>
+                <li>Highlight "same as last time" option for regular clients</li>
+                <li>Show notes from previous visits (staff can add/edit)</li>
+                <li>Alert badges for: first visit, VIP, sensitive skin, etc.</li>
+                <li>Use mango-designer skill for preferences UI</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/ClientPreferencesBanner.tsx</li>
+                <li class="new">apps/store-app/src/components/checkout/components/VisitHistoryCard.tsx</li>
+                <li class="new">apps/store-app/src/services/clientHistoryService.ts</li>
+            </ul>
+            <span class="value-tag">🧠 Staff knows context instantly</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-107</span>
+                    <div class="story-title">Service preparation alerts</div>
+                </div>
+                <span class="priority">Priority 7</span>
+            </div>
+            <div class="story-desc">Notify staff before client arrives so they can prepare.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>15-minute alert: "Jane Doe arriving soon - Color + Cut with Sarah"</li>
+                <li>Show prep requirements: mix color, prep station, gather products</li>
+                <li>Alert appears on staff's assigned device and front desk</li>
+                <li>Configurable lead time per service type</li>
+                <li>Snooze/dismiss options</li>
+                <li>Use mango-designer skill for alert UI</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/PrepAlertBanner.tsx</li>
+                <li class="new">apps/store-app/src/services/prepAlertService.ts</li>
+                <li>apps/store-app/src/components/checkout/TicketPanel.tsx</li>
+            </ul>
+            <span class="value-tag">🎯 Staff prepared, no scrambling</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-108</span>
+                    <div class="story-title">Add-on suggestions during service</div>
+                </div>
+                <span class="priority">Priority 8</span>
+            </div>
+            <div class="story-desc">Smart prompts for add-on services based on what's happening.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>During haircut, suggest: "Add deep conditioning? (+$25, 10 min)"</li>
+                <li>Suggestions based on: client history, service combos, current needs</li>
+                <li>Staff can trigger from service item menu</li>
+                <li>One-tap to add suggested service</li>
+                <li>Track suggestion acceptance for AI training</li>
+                <li>Non-intrusive: small banner, not modal</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/AddOnSuggestionBanner.tsx</li>
+                <li class="new">apps/store-app/src/services/ai/addOnRecommender.ts</li>
+                <li>apps/store-app/src/components/checkout/StaffGroup.tsx</li>
+            </ul>
+            <span class="value-tag">💰 Increase ticket value</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-109</span>
+                    <div class="story-title">Service completion checklist</div>
+                </div>
+                <span class="priority">Priority 9</span>
+            </div>
+            <div class="story-desc">Ensure nothing is missed before marking service complete.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Configurable checklist per service type (e.g., "Style finished?", "Product applied?")</li>
+                <li>Quick tap checkboxes, not blocking</li>
+                <li>Optional: require all checked before complete (manager setting)</li>
+                <li>Show checklist in service item expandable area</li>
+                <li>Default checklists for common services (can customize)</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/ServiceChecklist.tsx</li>
+                <li>apps/store-app/src/components/checkout/StaffGroup.tsx</li>
+                <li class="new">apps/store-app/src/services/checklistConfigService.ts</li>
+            </ul>
+            <span class="value-tag">✅ Consistent quality</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-110</span>
+                    <div class="story-title">Client ready notification</div>
+                </div>
+                <span class="priority">Priority 10</span>
+            </div>
+            <div class="story-desc">Alert front desk when client is ready to checkout.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>When all services marked complete, send "ready" notification</li>
+                <li>Front desk sees: client name, total, staff who served them</li>
+                <li>Option to hold for retail browsing or proceed to checkout</li>
+                <li>Client wait time from completion to checkout tracked</li>
+                <li>Sound/visual alert configurable</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/ReadyForCheckoutAlert.tsx</li>
+                <li class="new">apps/store-app/src/services/checkoutReadyService.ts</li>
+                <li>apps/store-app/src/components/frontdesk/FrontDeskAlerts.tsx</li>
+            </ul>
+            <span class="value-tag">🔔 No client left waiting</span>
+        </div>
+    </div>
+
+    <!-- Phase 3: Staff Coordination -->
+    <div class="phase">
+        <div class="phase-header">
+            <span class="phase-badge">Phase 3</span>
+            <h2 style="margin: 0; border: none;">Staff Coordination (6 stories)</h2>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-111</span>
+                    <div class="story-title">Multi-staff handoff coordination</div>
+                </div>
+                <span class="priority">Priority 11</span>
+            </div>
+            <div class="story-desc">Smooth handoffs when client moves between staff (colorist → stylist).</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Visual indicator when ticket has multiple staff</li>
+                <li>Show handoff timeline: "Color (Sarah) → Processing → Cut (Mike)"</li>
+                <li>Notify next staff when previous service completes</li>
+                <li>Track handoff wait times (client sitting between services)</li>
+                <li>One-tap to notify next staff "Client ready for you"</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/HandoffTimeline.tsx</li>
+                <li class="new">apps/store-app/src/services/handoffCoordinationService.ts</li>
+                <li>apps/store-app/src/components/checkout/StaffGroup.tsx</li>
+            </ul>
+            <span class="value-tag">🤝 No communication gaps</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-112</span>
+                    <div class="story-title">Service time tracking and alerts</div>
+                </div>
+                <span class="priority">Priority 12</span>
+            </div>
+            <div class="story-desc">Track actual time vs estimated and alert when running over.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Timer starts when service status changes to "in progress"</li>
+                <li>Show elapsed time vs estimated duration</li>
+                <li>Amber warning at 80% of estimated time</li>
+                <li>Red alert when over estimated time</li>
+                <li>Manager notified if 15+ minutes over</li>
+                <li>Track variances for service duration optimization</li>
+                <li>Use mango-designer skill for timer UI</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/ServiceTimer.tsx</li>
+                <li class="new">apps/store-app/src/services/serviceTimeTrackingService.ts</li>
+                <li>apps/store-app/src/components/checkout/StaffGroup.tsx</li>
+            </ul>
+            <span class="value-tag">⏱️ Keep services on schedule</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-113</span>
+                    <div class="story-title">Staff availability and break management</div>
+                </div>
+                <span class="priority">Priority 13</span>
+            </div>
+            <div class="story-desc">Track when staff are available, on break, or busy.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Quick toggle: Available / On Break / Busy</li>
+                <li>Show status on staff cards in ticket builder</li>
+                <li>Auto-set to "Busy" when service in progress</li>
+                <li>Block service assignment to staff on break</li>
+                <li>Track break duration (start/end times)</li>
+                <li>Alert if break exceeds configured max duration</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/StaffStatusToggle.tsx</li>
+                <li class="new">apps/store-app/src/services/staffAvailabilityService.ts</li>
+                <li>apps/store-app/src/components/checkout/StaffGridView.tsx</li>
+            </ul>
+            <span class="value-tag">👤 Know who's available</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-114</span>
+                    <div class="story-title">Walk-in queue management</div>
+                </div>
+                <span class="priority">Priority 14</span>
+            </div>
+            <div class="story-desc">Manage walk-in clients with estimated wait times.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Add walk-in to queue with requested service</li>
+                <li>Calculate estimated wait based on: current tickets, service durations, available staff</li>
+                <li>Show queue position to client (via display or SMS)</li>
+                <li>Update wait times in real-time as tickets complete</li>
+                <li>One-tap to convert queue entry to active ticket</li>
+                <li>Option to notify client when ready</li>
+                <li>Use mango-designer skill for queue UI</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/WalkInQueue.tsx</li>
+                <li class="new">apps/store-app/src/services/waitTimeCalculator.ts</li>
+                <li class="new">apps/store-app/src/components/checkout/hooks/useWalkInQueue.ts</li>
+            </ul>
+            <span class="value-tag">⏳ Manage walk-in expectations</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-115</span>
+                    <div class="story-title">Emergency service insertion</div>
+                </div>
+                <span class="priority">Priority 15</span>
+            </div>
+            <div class="story-desc">Handle urgent add-ons or fixes mid-service.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>"Add Emergency Service" option in service menu</li>
+                <li>Flags service as urgent (different visual treatment)</li>
+                <li>Option to pause current service while handling emergency</li>
+                <li>Track emergency services separately for analysis</li>
+                <li>Examples: fix color issue, address client concern</li>
+                <li>No extra clicks beyond standard service add</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/EmergencyServiceButton.tsx</li>
+                <li>apps/store-app/src/components/checkout/StaffGroup.tsx</li>
+            </ul>
+            <span class="value-tag">🚨 Handle exceptions smoothly</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-116</span>
+                    <div class="story-title">Real-time salon floor view</div>
+                </div>
+                <span class="priority">Priority 16</span>
+            </div>
+            <div class="story-desc">Dashboard showing all active tickets and their status.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Grid/list view of all in-progress tickets</li>
+                <li>Each ticket shows: client, staff, services, status, time remaining</li>
+                <li>Color-coded by status: waiting (yellow), in-progress (blue), running late (red)</li>
+                <li>Click ticket to open full details</li>
+                <li>Auto-refresh every 30 seconds</li>
+                <li>Filterable by staff, service type, status</li>
+                <li>Use mango-designer skill for dashboard UI</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/SalonFloorView.tsx</li>
+                <li class="new">apps/store-app/src/services/salonFloorService.ts</li>
+                <li>apps/store-app/src/components/checkout/TicketPanel.tsx</li>
+            </ul>
+            <span class="value-tag">👁️ See entire salon at a glance</span>
+        </div>
+    </div>
+
+    <!-- Phase 4: Salon Floor Management -->
+    <div class="phase">
+        <div class="phase-header">
+            <span class="phase-badge">Phase 4</span>
+            <h2 style="margin: 0; border: none;">Salon Floor Management (6 stories)</h2>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-117</span>
+                    <div class="story-title">Station/chair assignment</div>
+                </div>
+                <span class="priority">Priority 17</span>
+            </div>
+            <div class="story-desc">Track which station/chair each service is using.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Assign station when service starts (dropdown of available stations)</li>
+                <li>Show station occupancy on salon floor view</li>
+                <li>Prevent double-booking same station</li>
+                <li>Track station utilization for analysis</li>
+                <li>Optional: auto-assign based on staff's usual station</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/StationSelector.tsx</li>
+                <li class="new">apps/store-app/src/services/stationManagementService.ts</li>
+                <li>apps/store-app/src/components/checkout/StaffGroup.tsx</li>
+            </ul>
+            <span class="value-tag">💺 Know which chairs are free</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-118</span>
+                    <div class="story-title">Service delay handling</div>
+                </div>
+                <span class="priority">Priority 18</span>
+            </div>
+            <div class="story-desc">Manage and communicate when services run late.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Detect when service is 10+ minutes behind schedule</li>
+                <li>Show options: extend time, reassign to available staff, notify waiting client</li>
+                <li>If client waiting, send delay notification (SMS optional)</li>
+                <li>Track delay reasons for pattern analysis</li>
+                <li>Manager dashboard shows current delays</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/DelayHandlerDialog.tsx</li>
+                <li class="new">apps/store-app/src/services/delayManagementService.ts</li>
+                <li>apps/store-app/src/components/checkout/StaffGroup.tsx</li>
+            </ul>
+            <span class="value-tag">⚠️ Proactive delay management</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-119</span>
+                    <div class="story-title">Quick actions toolbar</div>
+                </div>
+                <span class="priority">Priority 19</span>
+            </div>
+            <div class="story-desc">One-tap access to most common operations.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Floating toolbar with: Start All, Pause All, Add Service, Add Note</li>
+                <li>Context-aware: shows relevant actions for current state</li>
+                <li>Customizable: manager can configure which actions appear</li>
+                <li>Keyboard shortcuts for power users (documented)</li>
+                <li>Position: bottom of ticket panel, always visible</li>
+                <li>Use mango-designer skill for toolbar UI</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/QuickActionsToolbar.tsx</li>
+                <li class="new">apps/store-app/src/services/quickActionsConfigService.ts</li>
+                <li>apps/store-app/src/components/checkout/TicketPanel.tsx</li>
+            </ul>
+            <span class="value-tag">⚡ Common actions in one tap</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-120</span>
+                    <div class="story-title">Service templates for common combos</div>
+                </div>
+                <span class="priority">Priority 20</span>
+            </div>
+            <div class="story-desc">Pre-configured service bundles for frequent combinations.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Create templates: "Color & Cut", "Full Makeover", "Express Blowout"</li>
+                <li>One-tap to add all services in template</li>
+                <li>Templates configurable per salon</li>
+                <li>Option to customize after adding (change duration, staff)</li>
+                <li>Show template suggestions based on client history</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/ServiceTemplateSelector.tsx</li>
+                <li class="new">apps/store-app/src/services/serviceTemplateService.ts</li>
+                <li>apps/store-app/src/components/checkout/ServiceGrid.tsx</li>
+            </ul>
+            <span class="value-tag">📋 Faster service entry</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-121</span>
+                    <div class="story-title">Batch operations for multiple tickets</div>
+                </div>
+                <span class="priority">Priority 21</span>
+            </div>
+            <div class="story-desc">Perform actions across multiple tickets at once.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Select multiple tickets from floor view</li>
+                <li>Batch actions: mark all complete, assign same staff, apply discount</li>
+                <li>Confirmation showing affected tickets before action</li>
+                <li>Undo support for batch operations</li>
+                <li>Use case: end of day - complete all remaining services</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/BatchActionsPanel.tsx</li>
+                <li class="new">apps/store-app/src/services/batchOperationsService.ts</li>
+                <li>apps/store-app/src/components/checkout/components/SalonFloorView.tsx</li>
+            </ul>
+            <span class="value-tag">🔄 Manage multiple tickets</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-122</span>
+                    <div class="story-title">Client communication log</div>
+                </div>
+                <span class="priority">Priority 22</span>
+            </div>
+            <div class="story-desc">Track all communications with client during their visit.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Log: check-in confirmation, delay notifications, ready alerts</li>
+                <li>Show communication history in ticket</li>
+                <li>Add manual notes (staff can log conversations)</li>
+                <li>Timestamp all entries</li>
+                <li>Accessible from client profile too</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/CommunicationLog.tsx</li>
+                <li class="new">apps/store-app/src/services/communicationLogService.ts</li>
+                <li>apps/store-app/src/components/checkout/TicketPanel.tsx</li>
+            </ul>
+            <span class="value-tag">📝 Complete interaction record</span>
+        </div>
+    </div>
+
+    <!-- Phase 5: Intelligence -->
+    <div class="phase">
+        <div class="phase-header">
+            <span class="phase-badge">Phase 5</span>
+            <h2 style="margin: 0; border: none;">Operational Intelligence (4 stories)</h2>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-123</span>
+                    <div class="story-title">Staff performance insights</div>
+                </div>
+                <span class="priority">Priority 23</span>
+            </div>
+            <div class="story-desc">Show real-time and historical staff performance metrics.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Metrics: tickets today, avg service time, client satisfaction score</li>
+                <li>Accessible from staff avatar tap in ticket</li>
+                <li>Compare to daily/weekly/monthly averages</li>
+                <li>Highlight exceptional performance or concerns</li>
+                <li>Track: utilization rate, upsell rate, rebooking rate</li>
+                <li>Use mango-designer skill for insights UI</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/StaffPerformanceWidget.tsx</li>
+                <li class="new">apps/store-app/src/services/staffPerformanceService.ts</li>
+            </ul>
+            <span class="value-tag">📊 Data-driven staff management</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-124</span>
+                    <div class="story-title">Service time analytics</div>
+                </div>
+                <span class="priority">Priority 24</span>
+            </div>
+            <div class="story-desc">Track actual vs estimated service times for optimization.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Dashboard: avg time per service type, by staff</li>
+                <li>Identify services that consistently run over</li>
+                <li>Suggest duration adjustments based on actual data</li>
+                <li>Weekly report for managers</li>
+                <li>Filter by: service, staff, time period</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/ServiceTimeAnalytics.tsx</li>
+                <li class="new">apps/store-app/src/services/serviceTimeAnalyticsService.ts</li>
+            </ul>
+            <span class="value-tag">⏱️ Optimize scheduling</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-125</span>
+                    <div class="story-title">Client visit pattern insights</div>
+                </div>
+                <span class="priority">Priority 25</span>
+            </div>
+            <div class="story-desc">Surface insights about client behavior for better service.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Show in ticket: visit frequency, typical services, spending trend</li>
+                <li>Alert: "First visit in 60+ days" or "VIP threshold approaching"</li>
+                <li>Suggest: "Usually gets X, should we add it?"</li>
+                <li>Track: lifetime value, churn risk indicators</li>
+                <li>Use mango-designer skill for insights UI</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/ClientVisitInsights.tsx</li>
+                <li class="new">apps/store-app/src/services/clientInsightsService.ts</li>
+                <li>apps/store-app/src/components/checkout/TicketPanel.tsx</li>
+            </ul>
+            <span class="value-tag">🎯 Personalized service</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-126</span>
+                    <div class="story-title">Peak time and capacity indicators</div>
+                </div>
+                <span class="priority">Priority 26</span>
+            </div>
+            <div class="story-desc">Show current salon capacity and peak time patterns.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Current capacity: X/Y chairs occupied</li>
+                <li>Predict: "Busy period in 30 min based on appointments"</li>
+                <li>Historical: heatmap of busy times by day/hour</li>
+                <li>Alert when approaching capacity</li>
+                <li>Suggest: slot walk-ins during slow periods</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/CapacityIndicator.tsx</li>
+                <li class="new">apps/store-app/src/services/capacityAnalyticsService.ts</li>
+                <li>apps/store-app/src/components/checkout/components/SalonFloorView.tsx</li>
+            </ul>
+            <span class="value-tag">📈 Proactive capacity management</span>
+        </div>
+    </div>
+
+    <!-- Phase 6: Polish & Reliability -->
+    <div class="phase">
+        <div class="phase-header">
+            <span class="phase-badge">Phase 6</span>
+            <h2 style="margin: 0; border: none;">Polish & Reliability (4 stories)</h2>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-127</span>
+                    <div class="story-title">Add comprehensive error recovery</div>
+                </div>
+                <span class="priority">Priority 27</span>
+            </div>
+            <div class="story-desc">Graceful error handling with recovery options for all operations.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Wrap all async operations in error boundaries</li>
+                <li>Show user-friendly error messages (not technical errors)</li>
+                <li>Offer recovery actions: Retry, Save Draft, Contact Support</li>
+                <li>Log errors with context for debugging</li>
+                <li>Preserve ticket state on failures (don't lose work)</li>
+                <li>Auto-retry transient failures with exponential backoff</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/CheckoutErrorBoundary.tsx</li>
+                <li class="new">apps/store-app/src/components/checkout/hooks/useErrorRecovery.ts</li>
+                <li class="new">apps/store-app/src/services/errorReportingService.ts</li>
+            </ul>
+            <span class="value-tag">🛡️ Reliable operations</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-128</span>
+                    <div class="story-title">Offline mode enhancements</div>
+                </div>
+                <span class="priority">Priority 28</span>
+            </div>
+            <div class="story-desc">Full ticket management when network is unavailable.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Queue all operations when offline</li>
+                <li>Show offline indicator with queued action count</li>
+                <li>Sync automatically when back online</li>
+                <li>Conflict resolution for concurrent edits</li>
+                <li>Essential features work offline: service add, status change, notes</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/components/OfflineStatusBanner.tsx</li>
+                <li class="new">apps/store-app/src/services/offlineQueueService.ts</li>
+                <li class="new">apps/store-app/src/components/checkout/hooks/useOfflineSupport.ts</li>
+            </ul>
+            <span class="value-tag">📶 Works without internet</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-129</span>
+                    <div class="story-title">Accessibility and keyboard navigation</div>
+                </div>
+                <span class="priority">Priority 29</span>
+            </div>
+            <div class="story-desc">Full keyboard navigation and screen reader support.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>All actions accessible via keyboard</li>
+                <li>Tab order follows logical flow</li>
+                <li>Screen reader announcements for status changes</li>
+                <li>High contrast mode support</li>
+                <li>Focus indicators visible</li>
+                <li>WCAG 2.1 AA compliance</li>
+                <li>pnpm run typecheck passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li class="new">apps/store-app/src/components/checkout/hooks/useKeyboardNavigation.ts</li>
+                <li>apps/store-app/src/components/checkout/TicketPanel.tsx</li>
+                <li>(Multiple components for a11y attributes)</li>
+            </ul>
+            <span class="value-tag">♿ Inclusive design</span>
+        </div>
+
+        <div class="story">
+            <div class="story-header">
+                <div>
+                    <span class="story-id">US-130</span>
+                    <div class="story-title">Comprehensive Part II review and fixes</div>
+                </div>
+                <span class="priority">Priority 30</span>
+            </div>
+            <div class="story-desc">Review all Part II implementations and fix identified issues.</div>
+            <div class="section-label">Acceptance Criteria</div>
+            <ul class="criteria-list">
+                <li>Use max thinking mode for deep analysis</li>
+                <li>Review: code quality, type safety, UI consistency, accessibility</li>
+                <li>Verify all analytics events firing correctly</li>
+                <li>Test all operational flows end-to-end</li>
+                <li>Fix all Critical and High priority issues</li>
+                <li>Document any tech debt for Part III</li>
+                <li>All acceptance criteria from US-101 to US-129 verified</li>
+                <li>pnpm run typecheck passes</li>
+                <li>pnpm run lint passes</li>
+            </ul>
+            <div class="section-label">Files</div>
+            <ul class="files-list">
+                <li>(determined by review findings)</li>
+            </ul>
+            <span class="value-tag">✅ Production ready</span>
+        </div>
+    </div>
+
+    <!-- Summary Table -->
+    <h2>Implementation Summary</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Phase</th>
+                <th>Stories</th>
+                <th>Focus</th>
+                <th>New Files</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Phase 1</strong></td>
+                <td>US-101 → US-104</td>
+                <td>AI Foundation Infrastructure</td>
+                <td>8</td>
+            </tr>
+            <tr>
+                <td><strong>Phase 2</strong></td>
+                <td>US-105 → US-110</td>
+                <td>Client Journey Operations</td>
+                <td>10</td>
+            </tr>
+            <tr>
+                <td><strong>Phase 3</strong></td>
+                <td>US-111 → US-116</td>
+                <td>Staff Coordination</td>
+                <td>10</td>
+            </tr>
+            <tr>
+                <td><strong>Phase 4</strong></td>
+                <td>US-117 → US-122</td>
+                <td>Salon Floor Management</td>
+                <td>10</td>
+            </tr>
+            <tr>
+                <td><strong>Phase 5</strong></td>
+                <td>US-123 → US-126</td>
+                <td>Operational Intelligence</td>
+                <td>8</td>
+            </tr>
+            <tr>
+                <td><strong>Phase 6</strong></td>
+                <td>US-127 → US-130</td>
+                <td>Polish & Reliability</td>
+                <td>6</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="overview" style="margin-top: 2rem;">
+        <h2 style="margin-top: 0;">Success Metrics</h2>
+        <p>After Part II completion, TicketBuilder will have:</p>
+        <ul>
+            <li><strong>AI Foundation:</strong> Event tracking, suggestion infrastructure, smart recommendations</li>
+            <li><strong>Client Journey:</strong> Quick check-in, preferences, prep alerts, ready notifications</li>
+            <li><strong>Staff Coordination:</strong> Handoffs, time tracking, availability, queue management</li>
+            <li><strong>Salon Floor Mgmt:</strong> Floor view, stations, delays, templates, batch operations</li>
+            <li><strong>Operational Intelligence:</strong> Staff performance, time analytics, capacity tracking</li>
+            <li><strong>Production Ready:</strong> Error recovery, offline mode, accessibility</li>
+        </ul>
+    </div>
+
+    <p style="text-align: center; color: var(--gray-600); margin-top: 3rem;">
+        Generated from PRD Plan • Ticket Builder Part II • 30 Stories
+    </p>
+</body>
+</html>

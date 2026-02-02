@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mango Biz V1.0 - Project Plan</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --text: #0f172a;
+      --muted: #64748b;
+      --emerald: #059669;
+      --teal: #0f766e;
+      --yellow: #f59e0b;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --purple: #8b5cf6;
+      --orange: #f97316;
+      --pink: #ec4899;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "SF Pro Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .header {
+      background: linear-gradient(90deg, #059669, #0f766e);
+      color: white;
+      padding: 24px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .header p {
+      margin: 4px 0 0 0;
+      color: #d1fae5;
+    }
+    .header .badges {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .badge {
+      border-radius: 10px;
+      padding: 4px 10px;
+      background: rgba(255,255,255,0.2);
+      font-weight: 600;
+    }
+
+    .tabs {
+      position: sticky;
+      top: 0;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+    .tab-list {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      padding: 10px 16px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: #d1fae5;
+      color: #047857;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card h2, .card h3, .card h4 { margin-top: 0; }
+    .muted { color: var(--muted); }
+
+    .progress {
+      height: 14px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress > span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #14b8a6);
+    }
+
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .grid-2 { grid-template-columns: repeat(1, minmax(0,1fr)); }
+    }
+    @media (max-width: 640px) {
+      .grid-4, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .app-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      background: #f8fafc;
+      border-radius: 12px;
+    }
+    .chip { font-size: 11px; padding: 2px 8px; border-radius: 999px; }
+    .chip.green { background: #dcfce7; color: #166534; }
+    .chip.yellow { background: #fef3c7; color: #92400e; }
+    .chip.gray { background: #e2e8f0; color: #475569; }
+
+    .accordion {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .accordion-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 18px;
+      cursor: pointer;
+      background: #fff;
+    }
+    .accordion-body { display: none; padding: 16px 18px 20px; }
+    .accordion.open .accordion-body { display: block; }
+
+    .module-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .status { font-size: 12px; padding: 3px 8px; border-radius: 8px; }
+    .status.done { background: #dcfce7; color: #166534; }
+    .status.partial { background: #fef3c7; color: #92400e; }
+    .status.pending { background: #fee2e2; color: #991b1b; }
+    .status.external { background: #f3e8ff; color: #6b21a8; }
+    .status.evaluate { background: #dbeafe; color: #1d4ed8; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; }
+
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; background:#e2e8f0; color:#475569; }
+    .pill.red { background: #fee2e2; color: #991b1b; }
+    .pill.yellow { background: #fef3c7; color: #92400e; }
+    .pill.blue { background: #dbeafe; color: #1d4ed8; }
+    .pill.purple { background: #f3e8ff; color: #6b21a8; }
+
+    .timeline-row { display: flex; gap: 16px; }
+    .phase-box {
+      width: 90px; height: 90px; border-radius: 16px;
+      color: white; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hidden { display: none; }
+
+    .pm-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .pm-btn {
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pm-input {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      border-radius: 8px;
+      min-width: 120px;
+    }
+    .pm-select {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      border-radius: 8px;
+    }
+    .pm-textarea {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      border-radius: 8px;
+      min-width: 160px;
+      min-height: 60px;
+      resize: vertical;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <div style="font-size: 28px;">🥭</div>
+      <div>
+        <h1 id="plan-title">Mango Biz V1.0 - Project Plan</h1>
+        <p id="plan-subtitle">Based on deep codebase audit • February 2026</p>
+      </div>
+    </div>
+    <div class="badges" id="header-badges"></div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab-list">
+      <button class="tab-btn active" data-tab="status">📊 Status</button>
+      <button class="tab-btn" data-tab="domains">🏗️ Domains</button>
+      <button class="tab-btn" data-tab="tasks">✅ Tasks</button>
+      <button class="tab-btn" data-tab="mapping">🔄 Mapping</button>
+      <button class="tab-btn" data-tab="ecosystem">🔗 Ecosystem</button>
+      <button class="tab-btn" data-tab="timeline">📅 Timeline</button>
+      <button class="tab-btn" data-tab="deep-dive">🔍 Deep Dive</button>
+      <button class="tab-btn" data-tab="manage">🛠️ Manage</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <section id="status" class="tab-panel"></section>
+    <section id="domains" class="tab-panel hidden"></section>
+    <section id="tasks" class="tab-panel hidden"></section>
+    <section id="mapping" class="tab-panel hidden"></section>
+    <section id="ecosystem" class="tab-panel hidden"></section>
+    <section id="timeline" class="tab-panel hidden"></section>
+    <section id="deep-dive" class="tab-panel hidden"></section>
+    <section id="manage" class="tab-panel hidden"></section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'mango_biz_v1_plan_v3';
+
+    const defaultData = {
+      meta: {
+        title: 'Mango Biz V1.0 - Project Plan',
+        subtitle: 'Based on deep codebase audit • February 2026'
+      },
+      settings: {
+        autoRollupModules: true,
+        autoRollupDomains: true
+      },
+      implementationStatus: {
+        overall: 85,
+        apps: [
+          { id: 'app-store', name: "Store App", completion: 88, status: "production-ready", loc: "386,829", files: "1,294" },
+          { id: 'app-cc', name: "Control Center", completion: 85, status: "production-ready", loc: "24,717", files: "115" },
+          { id: 'app-online', name: "Online Store", completion: 65, status: "api-pending", loc: "109,535", files: "674" },
+          { id: 'app-checkin', name: "Check-In", completion: 90, status: "production-ready", loc: "20,788", files: "129" },
+          { id: 'app-pad', name: "Mango Pad", completion: 95, status: "production-ready", loc: "13,775", files: "73" }
+        ]
+      },
+      domains: [
+        {
+          id: "core-data",
+          name: "Core Data",
+          color: "#3b82f6",
+          lightColor: "#eff6ff",
+          description: "Foundational entities - clients, staff, services",
+          completion: 90,
+          status: "complete",
+          modules: [
+            { id: "3.6", name: "Client Management", status: "done", completion: 90, notes: "Full CRUD, search. Missing: history UI", weight: 1 },
+            { id: "3.7", name: "Team & Staff", status: "done", completion: 95, notes: "teamSlice 1100 LOC, payroll, timesheets", weight: 1 },
+            { id: "3.8", name: "Services & Categories", status: "done", completion: 95, notes: "catalogSlice, 20KB database", weight: 1 },
+            { id: "3.12", name: "Business Settings", status: "done", completion: 90, notes: "settingsSlice 900 LOC", weight: 1 },
+            { id: "3.26", name: "Onboarding Wizard", status: "done", completion: 85, notes: "QuickOnboard 714 LOC in Control Center", weight: 1 },
+            { id: "3.25", name: "Data Import", status: "partial", completion: 60, notes: "Client import wizard (CSV/XLSX) with mapping + preview; other entities TBD", weight: 1 }
+          ],
+          currentTeam: "Nhật Anh (Client) + Nguyên (Employee, Menu)",
+          remaining: ["Expand import beyond clients + validation", "Client history UI"]
+        },
+        {
+          id: "platform",
+          name: "Platform Infrastructure",
+          color: "#8b5cf6",
+          lightColor: "#f5f3ff",
+          description: "Auth, sync, devices, real-time, hardware",
+          completion: 88,
+          status: "complete",
+          modules: [
+            { id: "3.16", name: "Roles & Permissions", status: "done", completion: 90, notes: "RBAC, 14 specialized roles", weight: 1 },
+            { id: "3.17", name: "Device Manager", status: "done", completion: 90, notes: "MQTT pairing, padDevicesSlice", weight: 1 },
+            { id: "3.23", name: "Offline Sync Engine", status: "done", completion: 90, notes: "IndexedDB + syncQueue", weight: 1 },
+            { id: "3.24", name: "Real-time Infrastructure", status: "done", completion: 85, notes: "MQTT dual-broker", weight: 1 },
+            { id: "3.27", name: "Hardware/Hubs Integration", status: "partial", completion: 40, notes: "Fiserv SDK not integrated", weight: 1 }
+          ],
+          currentTeam: "Nhật Anh (Terminal, Hubs)",
+          remaining: ["Fiserv CommerceHub SDK integration", "Printer expansion"]
+        },
+        {
+          id: "scheduling",
+          name: "Scheduling Domain",
+          color: "#10b981",
+          lightColor: "#ecfdf5",
+          description: "Calendar, appointments, walk-in queue, turn tracking",
+          completion: 85,
+          status: "complete",
+          modules: [
+            { id: "3.2", name: "Scheduling & Booking", status: "done", completion: 85, notes: "73 Book files, 4 calendar views", weight: 1 },
+            { id: "3.3", name: "Turn Queue & Walk-Ins", status: "done", completion: 85, notes: "turnLogsSlice, fairness algo", weight: 1 },
+            { id: "3.28", name: "Recurring Appointments", status: "partial", completion: 30, notes: "DB schema exists, UI missing", weight: 1 }
+          ],
+          currentTeam: "Nguyên (Book, Turn, Schedule)",
+          remaining: ["Recurring appointments UI"]
+        },
+        {
+          id: "sales",
+          name: "Sales Domain",
+          color: "#22c55e",
+          lightColor: "#f0fdf4",
+          description: "Tickets, checkout, payments, receipts",
+          completion: 82,
+          status: "mostly-complete",
+          modules: [
+            { id: "3.4a", name: "Ticket Builder", status: "done", completion: 95, notes: "uiTicketsSlice 3500+ LOC; merge/unmerge UX pending", weight: 1 },
+            { id: "3.4b", name: "Checkout & Payments", status: "partial", completion: 70, notes: "Payment bridge + mock provider; Fiserv provider missing", weight: 1 },
+            { id: "3.5", name: "Daily Operations", status: "done", completion: 90, notes: "FrontDesk 53 files", weight: 1 },
+            { id: "3.13", name: "Checkout Config", status: "done", completion: 80, notes: "Payment methods config", weight: 1 },
+            { id: "3.14", name: "Receipts & Notifications", status: "partial", completion: 50, notes: "Receipt UI done; SMS/Email/Connect triggers pending", weight: 1 }
+          ],
+          currentTeam: "Nhật Anh (Create/Charge, Gift Card)",
+          remaining: ["Fiserv payment integration", "Mango Connect notifications", "Ticket merge/unmerge UX", "Replace mock product/package catalogs in checkout"]
+        },
+        {
+          id: "growth",
+          name: "Growth & Revenue",
+          color: "#f59e0b",
+          lightColor: "#fffbeb",
+          description: "Discounts, gift cards, reports, marketing",
+          completion: 75,
+          status: "mostly-complete",
+          modules: [
+            { id: "3.9", name: "Offers & Discounts", status: "done", completion: 80, notes: "Discount in checkout, promos", weight: 1 },
+            { id: "3.10", name: "Gift Card Management", status: "done", completion: 85, notes: "Full gift card flow", weight: 1 },
+            { id: "3.11", name: "Reports & Analytics", status: "partial", completion: 60, notes: "UI exists, data pipeline needed", weight: 1 }
+          ],
+          currentTeam: "Nguyên (Report) + Mango Connect (Marketing)",
+          remaining: ["Reports data pipeline", "Connect to Mango Connect for marketing"]
+        },
+        {
+          id: "apps",
+          name: "Apps & Surfaces",
+          color: "#f97316",
+          lightColor: "#fff7ed",
+          description: "Store App, Online Store, Check-In, Mango Pad",
+          completion: 85,
+          status: "mostly-complete",
+          modules: [
+            { id: "3.1", name: "Front Desk", status: "done", completion: 95, notes: "53 files, modular hooks", weight: 1 },
+            { id: "3.15", name: "Appearance", status: "done", completion: 80, notes: "Design tokens, themes", weight: 1 },
+            { id: "APP.1", name: "Online Store", status: "partial", completion: 65, notes: "UI strong; heavy MSW/mock usage", weight: 1 },
+            { id: "APP.2", name: "Check-In Kiosk", status: "done", completion: 90, notes: "10 flow pages + tests; MQTT provider", weight: 1 },
+            { id: "APP.3", name: "Mango Pad", status: "done", completion: 95, notes: "All 18 pages, MQTT complete", weight: 1 },
+            { id: "APP.4", name: "VR Portal", status: "evaluate", completion: 0, notes: "May use Store App with VR role", weight: 1 }
+          ],
+          currentTeam: "Duy (Check-In, Pad) + Phú (Mango Biz app)",
+          remaining: ["Online Store API wiring + remove mocks", "VR Portal decision"]
+        },
+        {
+          id: "integrations",
+          name: "Ecosystem & Integrations",
+          color: "#ec4899",
+          lightColor: "#fdf2f8",
+          description: "Mango Connect, Mango Payment, Mango Store",
+          completion: 70,
+          status: "in-progress",
+          modules: [
+            { id: "3.18", name: "Mango Connect Integration", status: "partial", completion: 40, notes: "SDK provider + settings + Messages UI; needs token/notifications", weight: 1 },
+            { id: "3.19", name: "Account & Billing", status: "done", completion: 85, notes: "LicenseManagement 610 LOC", weight: 1 },
+            { id: "3.22", name: "Mango Store Sync", status: "partial", completion: 50, notes: "Online booking sync; API endpoints not wired", weight: 1 }
+          ],
+          currentTeam: "Integration specialist needed",
+          remaining: ["Mango Connect API integration + notification triggers", "Mango Payment SDK", "Online Store API endpoints"]
+        },
+        {
+          id: "admin",
+          name: "Administration",
+          color: "#6b7280",
+          lightColor: "#f9fafb",
+          description: "Control Center, audit, multi-location",
+          completion: 85,
+          status: "complete",
+          modules: [
+            { id: "3.20", name: "Activity Log", status: "done", completion: 90, notes: "AuditLogsViewer 495 LOC", weight: 1 },
+            { id: "3.21", name: "Admin Back Office", status: "done", completion: 85, notes: "14 pages, 14 repositories", weight: 1 }
+          ],
+          currentTeam: "Nguyên (Salon Center, Chain)",
+          remaining: []
+        }
+      ],
+      tasks: [
+        { id: 't-fiserv', title: 'Fiserv Payment SDK Integration', priority: 'P0', status: 'pending', completion: 10, owner: 'Platform Team', effort: '2-3 weeks', blocker: 'Waiting on Mango Payment SDK', moduleId: '3.27' },
+        { id: 't-connect', title: 'Mango Connect Integration', priority: 'P0', status: 'partial', completion: 30, owner: 'Integration Team', effort: '1-2 weeks', blocker: 'Need Connect API documentation', moduleId: '3.18' },
+        { id: 't-online-api', title: 'Online Store API Wiring (replace MSW/local mocks)', priority: 'P0', status: 'partial', completion: 20, owner: 'Apps Team', effort: '1-2 weeks', blocker: 'None', moduleId: 'APP.1' },
+        { id: 't-merge', title: 'Ticket Merge/Unmerge UX', priority: 'P0', status: 'pending', completion: 0, owner: 'Sales Team', effort: '2-3 days', blocker: 'None', moduleId: '3.4a' },
+        { id: 't-client-history', title: 'Client History UI', priority: 'P1', status: 'pending', completion: 0, owner: 'Core Data Team', effort: '3-5 days', blocker: 'None', moduleId: '3.6' },
+        { id: 't-recurring', title: 'Recurring Appointments UI', priority: 'P1', status: 'pending', completion: 0, owner: 'Scheduling Team', effort: '3-5 days', blocker: 'None', moduleId: '3.28' },
+        { id: 't-reports', title: 'Reports Data Pipeline', priority: 'P1', status: 'partial', completion: 30, owner: 'Growth Team', effort: '1-2 weeks', blocker: 'None', moduleId: '3.11' },
+        { id: 't-import', title: 'Expand Import Beyond Clients + Validation', priority: 'P1', status: 'partial', completion: 40, owner: 'Core Data Team', effort: '1 week', blocker: 'None', moduleId: '3.25' },
+        { id: 't-checkout-catalog', title: 'Checkout Catalog Data (replace mock products/packages)', priority: 'P1', status: 'pending', completion: 0, owner: 'Sales Team', effort: '3-5 days', blocker: 'None', moduleId: '3.4b' },
+        { id: 't-vr', title: 'VR Portal (if needed)', priority: 'P2', status: 'evaluate', completion: 0, owner: 'Apps Team', effort: '0-2 weeks', blocker: 'Decision needed', moduleId: 'APP.4' }
+      ],
+      moduleMapping: [
+        { current: "Create/Charge", new: "Ticket Builder (3.4a)", status: "done" },
+        { current: "Closed Ticket", new: "Checkout & Payments (3.4b)", status: "partial" },
+        { current: "Terminal and MI", new: "Hardware Integration (3.27)", status: "pending" },
+        { current: "Printer", new: "Hardware Integration (3.27)", status: "partial" },
+        { current: "Hubs", new: "Device Manager (3.17)", status: "done" },
+        { current: "Gift Card + Online Gift Card", new: "Gift Card Management (3.10)", status: "done" },
+        { current: "Online Booking 1-3", new: "Online Store (APP.1)", status: "partial" },
+        { current: "Client", new: "Client Management (3.6)", status: "done" },
+        { current: "Point Management", new: "Loyalty (in Checkout)", status: "done" },
+        { current: "Survey", new: "Control Center Surveys", status: "done" },
+        { current: "Membership", new: "Membership tables", status: "partial" },
+        { current: "Menu", new: "Services & Categories (3.8)", status: "done" },
+        { current: "Report + Chain", new: "Reports & Analytics (3.11)", status: "partial" },
+        { current: "Payroll", new: "payrollSlice + teamSlice", status: "done" },
+        { current: "Employee", new: "Team & Staff (3.7)", status: "done" },
+        { current: "Work Schedule + Tech Schedule", new: "scheduleSlice", status: "done" },
+        { current: "Turn + Turn Tracker", new: "Turn Queue (3.3)", status: "done" },
+        { current: "Book + Appointment Preview", new: "Scheduling & Booking (3.2)", status: "done" },
+        { current: "Manage cash drawer", new: "Daily Operations (3.5)", status: "done" },
+        { current: "Quick Batch/Edit Tip", new: "Checkout tip section", status: "done" },
+        { current: "Tech Portal", new: "Store App (mobile view)", status: "done" },
+        { current: "Marketing_POS + Marketing Plus", new: "Mango Connect", status: "external" },
+        { current: "Manage Attendance + Clockin/out", new: "timesheetSlice", status: "done" },
+        { current: "Salon Center + Salon Profile", new: "Control Center + Settings", status: "done" },
+        { current: "Checkin app + Mobile Checkin", new: "Check-In App (APP.2)", status: "done" },
+        { current: "App Mango Pad", new: "Mango Pad (APP.3)", status: "done" },
+        { current: "Config", new: "Business Settings (3.12)", status: "done" },
+        { current: "VR (Virtual Receptionist)", new: "VR Portal (APP.4)", status: "evaluate" }
+      ],
+      ecosystem: [
+        {
+          product: "Mango Payment",
+          purpose: "Card payment processing via Fiserv CommerceHub",
+          dependentFeatures: ["Checkout card payments", "Device/terminal communication", "Split payments"],
+          status: "waiting",
+          impact: "high",
+          fallback: "Cash-only mode",
+          notes: "PaymentBridge + mock provider exist; Fiserv provider and native plugins missing"
+        },
+        {
+          product: "Mango Connect",
+          purpose: "Marketing automation, SMS/Email notifications",
+          dependentFeatures: ["Booking confirmations", "Appointment reminders", "Marketing campaigns", "Receipt delivery"],
+          status: "partial",
+          impact: "high",
+          fallback: "Direct SendGrid/Twilio",
+          notes: "SDK provider + settings + Messages UI exist; token/notification wiring pending"
+        },
+        {
+          product: "Mango Store",
+          purpose: "Online booking portal for customers",
+          dependentFeatures: ["Online appointment booking", "Service browsing", "Customer accounts"],
+          status: "api-needed",
+          impact: "medium",
+          fallback: "Phone bookings via VR Portal",
+          notes: "Online Store app exists; uses MSW mocks + Supabase, /api endpoints not wired"
+        }
+      ],
+      deepDive: [
+        { name: "Store App", completion: 88, done: ["Core modules: Book, Front Desk, Tickets, Pending/Closed, Team", "Local-first data layer (IndexedDB + sync engine)", "Gift cards, discounts, loyalty points", "Role/Team settings, audit viewer, license/plan UI"], partial: ["Payments: paymentBridge exists, mock provider only (Fiserv missing)", "Checkout products/packages grids use mock catalogs", "Reports: price variance selectors only; full pipeline missing"], missing: ["Ticket merge/unmerge UX", "Client history UI", "Recurring appointments UI", "Receipt notifications via Mango Connect"] },
+        { name: "Control Center", completion: 85, done: ["Admin dashboard, audit logs, device management", "License management, store/member management", "Feature flags, surveys, system configuration", "QuickOnboard wizard"], partial: ["Analytics panels depend on data pipelines", "Operational completeness depends on backend readiness"], missing: [] },
+        { name: "Online Store", completion: 65, done: ["Full booking/storefront UI + booking flow", "Cart/checkout UI and order confirmation pages", "Admin views for storefront, bookings, customers"], partial: ["API layer uses MSW/local mocks for auth, booking, payments, admin", "Notifications (emails) are mock implementations"], missing: ["Real /api endpoints + auth/payment wiring", "Remove mock data fallbacks in booking + store flows"] },
+        { name: "Check-In", completion: 90, done: ["10-screen check-in flow (welcome → success)", "MQTT provider, offline banner, accessibility support", "Tests for primary flow pages"], partial: ["Dependent on back-office data + device configuration"], missing: [] },
+        { name: "Mango Pad", completion: 95, done: ["Complete payment UX (tip, signature, split, receipt)", "MQTT topics + transaction state machine", "Settings + demo flow for testing"], partial: ["Relies on Store App payment provider for real results", "Demo mode simulates payment results if no MQTT"], missing: [] }
+      ],
+      timeline: {
+        phases: [
+          { phase: "MVP", name: "Minimum Viable Product", weeks: "1-6", duration: "6 weeks", color: "#ef4444", tasks: ["Fiserv Payment Integration", "Mango Connect Notifications", "Online Store API Wiring", "Ticket Merge/Unmerge UX"], milestone: "Card payments + booking confirmations working" },
+          { phase: "V1.0", name: "Full Launch", weeks: "7-10", duration: "4 weeks", color: "#f97316", tasks: ["Client History UI", "Recurring Appointments", "Reports Pipeline", "Import Expansion"], milestone: "Feature complete, pilot salon testing" },
+          { phase: "Polish", name: "Launch Ready", weeks: "11-12", duration: "2 weeks", color: "#22c55e", tasks: ["VR Portal (if needed)", "Bug fixes", "Documentation", "Training"], milestone: "Production release" }
+        ]
+      }
+    };
+
+    const state = loadState();
+    renderAll();
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try { return JSON.parse(saved); } catch {}
+      }
+      return JSON.parse(JSON.stringify(defaultData));
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function percent(num) {
+      const n = Math.max(0, Math.min(100, Number(num) || 0));
+      return Math.round(n);
+    }
+
+    function statusClass(status) {
+      return `status ${status}`;
+    }
+
+    function getCompletionColor(completion) {
+      if (completion >= 85) return 'color:#16a34a;';
+      if (completion >= 50) return 'color:#ca8a04;';
+      return 'color:#dc2626;';
+    }
+
+    function getModuleById(moduleId) {
+      for (const domain of state.domains) {
+        const mod = domain.modules.find(m => m.id === moduleId);
+        if (mod) return mod;
+      }
+      return null;
+    }
+
+    function computeModuleCompletion(module) {
+      if (!state.settings.autoRollupModules) return percent(module.completion);
+      const linkedTasks = state.tasks.filter(t => t.moduleId === module.id);
+      if (linkedTasks.length === 0) return percent(module.completion);
+      const avg = linkedTasks.reduce((sum, t) => sum + percent(t.completion), 0) / linkedTasks.length;
+      return percent(avg);
+    }
+
+    function computeDomainCompletion(domain) {
+      if (!state.settings.autoRollupDomains) return percent(domain.completion);
+      if (!domain.modules.length) return 0;
+      const sumWeights = domain.modules.reduce((sum, m) => sum + (Number(m.weight) || 1), 0);
+      const weighted = domain.modules.reduce((sum, m) => sum + (computeModuleCompletion(m) * (Number(m.weight) || 1)), 0);
+      return percent(weighted / sumWeights);
+    }
+
+    function recalcAll() {
+      state.domains.forEach(domain => {
+        domain.modules = domain.modules.map(m => ({ ...m, completion: computeModuleCompletion(m) }));
+        domain.completion = computeDomainCompletion(domain);
+      });
+      const domainAvg = state.domains.reduce((sum, d) => sum + percent(d.completion), 0) / state.domains.length;
+      const appAvg = state.implementationStatus.apps.reduce((sum, a) => sum + percent(a.completion), 0) / state.implementationStatus.apps.length;
+      state.implementationStatus.overall = percent((domainAvg * 0.6) + (appAvg * 0.4));
+    }
+
+    function scaleDomainModules(domain, newCompletion) {
+      const current = computeDomainCompletion(domain);
+      const target = percent(newCompletion);
+      if (current === 0) {
+        domain.modules = domain.modules.map(m => ({ ...m, completion: target }));
+        domain.completion = target;
+        return;
+      }
+      const ratio = target / current;
+      domain.modules = domain.modules.map(m => ({ ...m, completion: percent(m.completion * ratio) }));
+      domain.completion = target;
+    }
+
+    function updateBadges() {
+      recalcAll();
+      const totals = { done: 0, partial: 0, notStarted: 0 };
+      state.domains.forEach(d => d.modules.forEach(m => {
+        if (m.status === 'done') totals.done++;
+        else if (m.status === 'partial') totals.partial++;
+        else totals.notStarted++;
+      }));
+      const overall = state.implementationStatus.overall;
+      document.getElementById('header-badges').innerHTML = `
+        <span class="badge">${overall}% Complete</span>
+        <span class="badge">${totals.done} Done</span>
+        <span class="badge">${totals.partial} Partial</span>
+        <span class="badge">${totals.notStarted} Not Started</span>
+      `;
+      document.getElementById('plan-title').textContent = state.meta.title;
+      document.getElementById('plan-subtitle').textContent = state.meta.subtitle;
+    }
+
+    function renderStatus() {
+      updateBadges();
+      const statusEl = document.getElementById('status');
+      const overall = state.implementationStatus.overall;
+      const apps = state.implementationStatus.apps;
+      statusEl.innerHTML = `
+        <div class="grid" style="gap:20px;">
+          <div class="card">
+            <h2>Overall Implementation Status</h2>
+            <div style="margin: 10px 0 6px; display:flex; justify-content: space-between; font-size: 13px;">
+              <span>Overall Progress</span>
+              <strong style="color:#16a34a;">${overall}%</strong>
+            </div>
+            <div class="progress"><span style="width:${overall}%;"></span></div>
+          </div>
+          <div class="card">
+            <h2>Application Status</h2>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              ${apps.map(app => {
+                const chipClass = app.status === 'production-ready' ? 'green' : (app.status === 'api-pending' ? 'yellow' : 'gray');
+                return `
+                  <div class="app-row">
+                    <div style="flex:1;">
+                      <div style="display:flex; gap:8px; align-items:center;">
+                        <strong>${app.name}</strong>
+                        <span class="chip ${chipClass}">${app.status.replace('-', ' ')}</span>
+                      </div>
+                      <div class="muted" style="font-size:12px;">${app.loc} LOC • ${app.files} files</div>
+                    </div>
+                    <div style="font-weight:700; ${getCompletionColor(app.completion)}">${app.completion}%</div>
+                    <div style="width:90px;">
+                      <div class="progress" style="height:8px;"><span style="width:${app.completion}%; background:#f59e0b;"></span></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDomains() {
+      const domainsEl = document.getElementById('domains');
+      domainsEl.innerHTML = state.domains.map(domain => {
+        return `
+          <div class="accordion" data-acc="${domain.id}">
+            <div class="accordion-header">
+              <div style="display:flex; gap:12px; align-items:center;">
+                <div style="width:54px; height:54px; border-radius:12px; background:${domain.color}; color:white; font-weight:700; display:flex; align-items:center; justify-content:center;">${domain.completion}%</div>
+                <div>
+                  <div style="font-weight:700;">${domain.name}</div>
+                  <div class="muted">${domain.description}</div>
+                </div>
+              </div>
+              <span class="${statusClass(domain.status)}">${domain.status.replace('-', ' ')}</span>
+            </div>
+            <div class="accordion-body" style="background:${domain.lightColor};">
+              <div class="grid" style="gap:10px;">
+                ${domain.modules.map(mod => `
+                  <div class="module-row">
+                    <div>
+                      <strong>${mod.id} ${mod.name}</strong>
+                      <span class="${statusClass(mod.status)}">${mod.status}</span>
+                      <div class="muted">${mod.notes}</div>
+                    </div>
+                    <strong style="${getCompletionColor(mod.completion)}">${mod.completion}%</strong>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="grid grid-2" style="margin-top:14px;">
+                <div class="card">
+                  <div class="muted" style="text-transform:uppercase; font-size:11px;">Current Team</div>
+                  <div>${domain.currentTeam}</div>
+                </div>
+                <div class="card">
+                  <div class="muted" style="text-transform:uppercase; font-size:11px;">Remaining Work</div>
+                  ${domain.remaining.length ? `<ul>${domain.remaining.map(r => `<li>${r}</li>`).join('')}</ul>` : '<div style="color:#16a34a;">✓ Domain complete</div>'}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const accordions = Array.from(document.querySelectorAll('.accordion'));
+      accordions.forEach(acc => {
+        const header = acc.querySelector('.accordion-header');
+        header.addEventListener('click', () => { acc.classList.toggle('open'); });
+      });
+    }
+
+    function renderTasks() {
+      const tasksEl = document.getElementById('tasks');
+      const priorities = ['P0','P1','P2'];
+      tasksEl.innerHTML = `
+        <div class="card">
+          <h2>Tasks</h2>
+          <p class="muted">Linked tasks roll up into module completion when enabled.</p>
+          <div class="filter-bar">
+            <input id="task-filter" class="pm-input" placeholder="Search tasks" />
+            <select id="task-priority" class="pm-select">
+              <option value="">All Priorities</option>
+              ${priorities.map(p => `<option value="${p}">${p}</option>`).join('')}
+            </select>
+            <select id="task-status" class="pm-select">
+              <option value="">All Status</option>
+              ${['done','partial','pending','evaluate'].map(s => `<option value="${s}">${s}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px;">
+          <table id="tasks-table">
+            <thead>
+              <tr><th>Priority</th><th>Task</th><th>Status</th><th>Completion</th><th>Owner</th><th>Effort</th><th>Blocker</th><th>Module</th></tr>
+            </thead>
+            <tbody>
+              ${state.tasks.map(t => `
+                <tr>
+                  <td>${t.priority}</td>
+                  <td>${t.title}</td>
+                  <td>${t.status}</td>
+                  <td>${t.completion}%</td>
+                  <td>${t.owner}</td>
+                  <td>${t.effort}</td>
+                  <td>${t.blocker || ''}</td>
+                  <td>${t.moduleId || ''}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      const filterInput = document.getElementById('task-filter');
+      const filterPriority = document.getElementById('task-priority');
+      const filterStatus = document.getElementById('task-status');
+      const tbody = document.querySelector('#tasks-table tbody');
+
+      function applyFilters() {
+        const q = filterInput.value.toLowerCase();
+        const p = filterPriority.value;
+        const s = filterStatus.value;
+        const rows = state.tasks.filter(t => {
+          const matchQ = !q || t.title.toLowerCase().includes(q) || (t.owner || '').toLowerCase().includes(q);
+          const matchP = !p || t.priority === p;
+          const matchS = !s || t.status === s;
+          return matchQ && matchP && matchS;
+        });
+        tbody.innerHTML = rows.map(t => `
+          <tr>
+            <td>${t.priority}</td>
+            <td>${t.title}</td>
+            <td>${t.status}</td>
+            <td>${t.completion}%</td>
+            <td>${t.owner}</td>
+            <td>${t.effort}</td>
+            <td>${t.blocker || ''}</td>
+            <td>${t.moduleId || ''}</td>
+          </tr>
+        `).join('');
+      }
+
+      filterInput.addEventListener('input', applyFilters);
+      filterPriority.addEventListener('change', applyFilters);
+      filterStatus.addEventListener('change', applyFilters);
+    }
+
+    function renderMapping() {
+      const mappingEl = document.getElementById('mapping');
+      mappingEl.innerHTML = `
+        <div class="card">
+          <h2>Current System → New System Module Mapping</h2>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Current System Module</th>
+                  <th>New System Equivalent</th>
+                  <th style="text-align:center;">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.moduleMapping.map(m => `
+                  <tr>
+                    <td>${m.current}</td>
+                    <td>${m.new}</td>
+                    <td style="text-align:center;"><span class="${statusClass(m.status)}">${m.status}</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEcosystem() {
+      const ecoEl = document.getElementById('ecosystem');
+      ecoEl.innerHTML = `
+        <div class="card" style="background:#f3e8ff; border-color:#e9d5ff;">
+          <h2 style="color:#6b21a8;">Mango Product Ecosystem</h2>
+          <p class="muted">Dependencies and external product integrations.</p>
+        </div>
+        ${state.ecosystem.map(dep => `
+          <div class="card" style="margin-top:16px;">
+            <h3>${dep.product}</h3>
+            <div style="display:flex; gap:8px; align-items:center; margin-bottom:6px;">
+              <span class="pill ${dep.status === 'waiting' ? 'red' : (dep.status === 'partial' ? 'yellow' : 'blue')}">${dep.status}</span>
+              <span class="pill ${dep.impact === 'high' ? 'red' : 'yellow'}">${dep.impact} impact</span>
+            </div>
+            <p><strong>Purpose:</strong> ${dep.purpose}</p>
+            <p><strong>Dependent Features:</strong> ${dep.dependentFeatures.join(', ')}</p>
+            <div class="grid grid-2">
+              <div class="card" style="background:#ecfdf5; border-color:#bbf7d0;">
+                <strong>Fallback Plan</strong>
+                <div class="muted">${dep.fallback}</div>
+              </div>
+              <div class="card" style="background:#f8fafc;">
+                <strong>Notes</strong>
+                <div class="muted">${dep.notes}</div>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function renderTimeline() {
+      const timelineEl = document.getElementById('timeline');
+      timelineEl.innerHTML = `
+        <div class="card">
+          <h2>Timeline</h2>
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            ${state.timeline.phases.map(phase => `
+              <div class="timeline-row">
+                <div class="phase-box" style="background:${phase.color};">
+                  <div style="font-size:11px;">Phase</div>
+                  <div style="font-size:20px; font-weight:700;">${phase.phase}</div>
+                </div>
+                <div style="border-left:2px solid ${phase.color}; padding-left:12px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong>${phase.name}</strong>
+                    <span class="muted">Weeks ${phase.weeks} (${phase.duration})</span>
+                  </div>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
+                    ${phase.tasks.map(t => `<span class="pill">${t}</span>`).join('')}
+                  </div>
+                  <div style="margin-top:8px; background:#f8fafc; padding:8px; border-radius:8px;">
+                    <strong>Milestone:</strong> ${phase.milestone}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDeepDive() {
+      const deepEl = document.getElementById('deep-dive');
+      deepEl.innerHTML = `
+        <div class="card">
+          <h2>Deep Dive by Application</h2>
+          <p class="muted">Focused audit of what’s implemented vs. missing across all apps.</p>
+        </div>
+        <div class="grid grid-2" style="margin-top:16px;">
+          ${state.deepDive.map(app => `
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>${app.name}</strong>
+                <span style="font-weight:700; ${getCompletionColor(app.completion)}">${app.completion}%</span>
+              </div>
+              <div style="margin-top:10px;">
+                <div class="muted" style="text-transform:uppercase; font-size:11px;">Done</div>
+                <ul>${app.done.map(d => `<li>${d}</li>`).join('')}</ul>
+              </div>
+              ${app.partial.length ? `
+                <div style="margin-top:10px;">
+                  <div class="muted" style="text-transform:uppercase; font-size:11px;">Partial</div>
+                  <ul>${app.partial.map(d => `<li>${d}</li>`).join('')}</ul>
+                </div>
+              ` : ''}
+              ${app.missing.length ? `
+                <div style="margin-top:10px;">
+                  <div class="muted" style="text-transform:uppercase; font-size:11px;">Missing</div>
+                  <ul>${app.missing.map(d => `<li>${d}</li>`).join('')}</ul>
+                </div>
+              ` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderManage() {
+      const manageEl = document.getElementById('manage');
+      manageEl.innerHTML = `
+        <div class="card">
+          <h2>Manage Project Data</h2>
+          <p class="muted">All changes auto-save. Linked progress is enabled by rollups.</p>
+          <div class="pm-toolbar">
+            <button class="pm-btn" id="btn-export-json">Export JSON</button>
+            <label class="pm-btn" for="json-import">Import JSON</label>
+            <input id="json-import" type="file" accept="application/json" style="display:none;" />
+            <button class="pm-btn" id="btn-export-csv">Export CSV</button>
+            <button class="pm-btn" id="btn-reset">Reset to Default</button>
+            <label class="pm-btn"><input type="checkbox" id="rollup-modules" ${state.settings.autoRollupModules ? 'checked' : ''} /> Rollup modules from tasks</label>
+            <label class="pm-btn"><input type="checkbox" id="rollup-domains" ${state.settings.autoRollupDomains ? 'checked' : ''} /> Rollup domains from modules</label>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <h3>Apps</h3>
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Status</th><th>Completion</th><th>LOC</th><th>Files</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              ${state.implementationStatus.apps.map((app, i) => `
+                <tr>
+                  <td><input class="pm-input" data-app-name="${i}" value="${app.name}" /></td>
+                  <td>
+                    <select class="pm-select" data-app-status="${i}">
+                      ${['production-ready','api-pending','in-progress'].map(s => `<option value="${s}" ${s===app.status?'selected':''}>${s}</option>`).join('')}
+                    </select>
+                  </td>
+                  <td><input class="pm-input" data-app-completion="${i}" value="${app.completion}" /></td>
+                  <td><input class="pm-input" data-app-loc="${i}" value="${app.loc}" /></td>
+                  <td><input class="pm-input" data-app-files="${i}" value="${app.files}" /></td>
+                  <td><button class="pm-btn" data-app-remove="${i}">Remove</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+          <div class="pm-toolbar">
+            <button class="pm-btn" id="btn-add-app">Add App</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <h3>Domains + Modules</h3>
+          ${state.domains.map((domain, di) => `
+            <div class="card" style="margin-top:12px; background:${domain.lightColor};">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong>${domain.name}</strong>
+                <div>
+                  <span class="muted" style="font-size:12px;">Completion</span>
+                  <input class="pm-input" data-domain-completion="${di}" value="${domain.completion}" />
+                </div>
+              </div>
+              <div class="pm-toolbar">
+                <button class="pm-btn" data-domain-add-module="${di}">Add Module</button>
+                <button class="pm-btn" data-domain-remove="${di}">Remove Domain</button>
+              </div>
+              <div style="margin-top:8px;">
+                <table>
+                  <thead>
+                    <tr><th>Module</th><th>Status</th><th>Completion</th><th>Weight</th><th>Notes</th><th>Actions</th></tr>
+                  </thead>
+                  <tbody>
+                    ${domain.modules.map((m, mi) => `
+                      <tr>
+                        <td><input class="pm-input" data-module-name="${di}:${mi}" value="${m.name}" /></td>
+                        <td>
+                          <select class="pm-select" data-module-status="${di}:${mi}">
+                            ${['done','partial','pending','external','evaluate','not-started'].map(s => `<option value="${s}" ${s===m.status?'selected':''}>${s}</option>`).join('')}
+                          </select>
+                        </td>
+                        <td><input class="pm-input" data-module-completion="${di}:${mi}" value="${m.completion}" /></td>
+                        <td><input class="pm-input" data-module-weight="${di}:${mi}" value="${m.weight || 1}" /></td>
+                        <td><input class="pm-input" data-module-notes="${di}:${mi}" value="${m.notes}" /></td>
+                        <td><button class="pm-btn" data-module-remove="${di}:${mi}">Remove</button></td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `).join('')}
+          <div class="pm-toolbar">
+            <button class="pm-btn" id="btn-add-domain">Add Domain</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <h3>Tasks</h3>
+          <table>
+            <thead>
+              <tr><th>Priority</th><th>Title</th><th>Status</th><th>Completion</th><th>Owner</th><th>Effort</th><th>Blocker</th><th>Module</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              ${state.tasks.map((t, i) => `
+                <tr>
+                  <td>
+                    <select class="pm-select" data-task-priority="${i}">
+                      ${['P0','P1','P2'].map(p => `<option value="${p}" ${p===t.priority?'selected':''}>${p}</option>`).join('')}
+                    </select>
+                  </td>
+                  <td><input class="pm-input" data-task-title="${i}" value="${t.title}" /></td>
+                  <td>
+                    <select class="pm-select" data-task-status="${i}">
+                      ${['done','partial','pending','evaluate'].map(s => `<option value="${s}" ${s===t.status?'selected':''}>${s}</option>`).join('')}
+                    </select>
+                  </td>
+                  <td><input class="pm-input" data-task-completion="${i}" value="${t.completion}" /></td>
+                  <td><input class="pm-input" data-task-owner="${i}" value="${t.owner}" /></td>
+                  <td><input class="pm-input" data-task-effort="${i}" value="${t.effort}" /></td>
+                  <td><input class="pm-input" data-task-blocker="${i}" value="${t.blocker || ''}" /></td>
+                  <td><input class="pm-input" data-task-module="${i}" value="${t.moduleId || ''}" /></td>
+                  <td><button class="pm-btn" data-task-remove="${i}">Remove</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+          <div class="pm-toolbar">
+            <button class="pm-btn" id="btn-add-task">Add Task</button>
+          </div>
+        </div>
+      `;
+
+      bindManageEvents();
+    }
+
+    function bindManageEvents() {
+      document.getElementById('rollup-modules').onchange = (e) => { state.settings.autoRollupModules = e.target.checked; saveAndRender(); };
+      document.getElementById('rollup-domains').onchange = (e) => { state.settings.autoRollupDomains = e.target.checked; saveAndRender(); };
+
+      document.querySelectorAll('[data-app-name]').forEach(input => {
+        input.addEventListener('input', e => { state.implementationStatus.apps[Number(e.target.dataset.appName)].name = e.target.value; saveAndRender(); });
+      });
+      document.querySelectorAll('[data-app-status]').forEach(select => {
+        select.addEventListener('change', e => { state.implementationStatus.apps[Number(e.target.dataset.appStatus)].status = e.target.value; saveAndRender(); });
+      });
+      document.querySelectorAll('[data-app-completion]').forEach(input => {
+        input.addEventListener('input', e => { state.implementationStatus.apps[Number(e.target.dataset.appCompletion)].completion = percent(e.target.value); saveAndRender(); });
+      });
+      document.querySelectorAll('[data-app-loc]').forEach(input => {
+        input.addEventListener('input', e => { state.implementationStatus.apps[Number(e.target.dataset.appLoc)].loc = e.target.value; saveAndRender(); });
+      });
+      document.querySelectorAll('[data-app-files]').forEach(input => {
+        input.addEventListener('input', e => { state.implementationStatus.apps[Number(e.target.dataset.appFiles)].files = e.target.value; saveAndRender(); });
+      });
+      document.querySelectorAll('[data-app-remove]').forEach(btn => {
+        btn.addEventListener('click', e => { state.implementationStatus.apps.splice(Number(e.target.dataset.appRemove),1); saveAndRender(); });
+      });
+      document.getElementById('btn-add-app').onclick = () => {
+        state.implementationStatus.apps.push({ id: `app-${Date.now()}`, name: 'New App', completion: 0, status: 'in-progress', loc: '0', files: '0' });
+        saveAndRender();
+      };
+
+      document.querySelectorAll('[data-domain-completion]').forEach(input => {
+        input.addEventListener('input', e => { const i = Number(e.target.dataset.domainCompletion); scaleDomainModules(state.domains[i], e.target.value); saveAndRender(); });
+      });
+      document.querySelectorAll('[data-domain-add-module]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          const i = Number(e.target.dataset.domainAddModule);
+          state.domains[i].modules.push({ id: `M-${Date.now()}`, name: 'New Module', status: 'pending', completion: 0, notes: '', weight: 1 });
+          saveAndRender();
+        });
+      });
+      document.querySelectorAll('[data-domain-remove]').forEach(btn => {
+        btn.addEventListener('click', e => { state.domains.splice(Number(e.target.dataset.domainRemove),1); saveAndRender(); });
+      });
+      document.getElementById('btn-add-domain').onclick = () => {
+        state.domains.push({ id: `D-${Date.now()}`, name: 'New Domain', color: '#3b82f6', lightColor: '#eff6ff', description: '', completion: 0, status: 'partial', modules: [], currentTeam: '', remaining: [] });
+        saveAndRender();
+      };
+
+      document.querySelectorAll('[data-module-name]').forEach(input => {
+        input.addEventListener('input', e => { const [di, mi] = e.target.dataset.moduleName.split(':').map(Number); state.domains[di].modules[mi].name = e.target.value; saveAndRender(); });
+      });
+      document.querySelectorAll('[data-module-status]').forEach(select => {
+        select.addEventListener('change', e => { const [di, mi] = e.target.dataset.moduleStatus.split(':').map(Number); state.domains[di].modules[mi].status = e.target.value; saveAndRender(); });
+      });
+      document.querySelectorAll('[data-module-completion]').forEach(input => {
+        input.addEventListener('input', e => { const [di, mi] = e.target.dataset.moduleCompletion.split(':').map(Number); state.domains[di].modules[mi].completion = percent(e.target.value); saveAndRender(); });
+      });
+      document.querySelectorAll('[data-module-weight]').forEach(input => {
+        input.addEventListener('input', e => { const [di, mi] = e.target.dataset.moduleWeight.split(':').map(Number); state.domains[di].modules[mi].weight = Number(e.target.value) || 1; saveAndRender(); });
+      });
+      document.querySelectorAll('[data-module-notes]').forEach(input => {
+        input.addEventListener('input', e => { const [di, mi] = e.target.dataset.moduleNotes.split(':').map(Number); state.domains[di].modules[mi].notes = e.target.value; saveAndRender(); });
+      });
+      document.querySelectorAll('[data-module-remove]').forEach(btn => {
+        btn.addEventListener('click', e => { const [di, mi] = e.target.dataset.moduleRemove.split(':').map(Number); state.domains[di].modules.splice(mi,1); saveAndRender(); });
+      });
+
+      document.querySelectorAll('[data-task-priority]').forEach(select => {
+        select.addEventListener('change', e => { state.tasks[Number(e.target.dataset.taskPriority)].priority = e.target.value; saveAndRender(); });
+      });
+      document.querySelectorAll('[data-task-title]').forEach(input => {
+        input.addEventListener('input', e => { state.tasks[Number(e.target.dataset.taskTitle)].title = e.target.value; saveAndRender(); });
+      });
+      document.querySelectorAll('[data-task-status]').forEach(select => {
+        select.addEventListener('change', e => { state.tasks[Number(e.target.dataset.taskStatus)].status = e.target.value; saveAndRender(); });
+      });
+      document.querySelectorAll('[data-task-completion]').forEach(input => {
+        input.addEventListener('input', e => { state.tasks[Number(e.target.dataset.taskCompletion)].completion = percent(e.target.value); saveAndRender(); });
+      });
+      document.querySelectorAll('[data-task-owner]').forEach(input => {
+        input.addEventListener('input', e => { state.tasks[Number(e.target.dataset.taskOwner)].owner = e.target.value; saveAndRender(); });
+      });
+      document.querySelectorAll('[data-task-effort]').forEach(input => {
+        input.addEventListener('input', e => { state.tasks[Number(e.target.dataset.taskEffort)].effort = e.target.value; saveAndRender(); });
+      });
+      document.querySelectorAll('[data-task-blocker]').forEach(input => {
+        input.addEventListener('input', e => { state.tasks[Number(e.target.dataset.taskBlocker)].blocker = e.target.value; saveAndRender(); });
+      });
+      document.querySelectorAll('[data-task-module]').forEach(input => {
+        input.addEventListener('input', e => { state.tasks[Number(e.target.dataset.taskModule)].moduleId = e.target.value; saveAndRender(); });
+      });
+      document.querySelectorAll('[data-task-remove]').forEach(btn => {
+        btn.addEventListener('click', e => { state.tasks.splice(Number(e.target.dataset.taskRemove),1); saveAndRender(); });
+      });
+      document.getElementById('btn-add-task').onclick = () => {
+        state.tasks.push({ id: `t-${Date.now()}`, title: 'New Task', priority: 'P1', status: 'pending', completion: 0, owner: '', effort: '', blocker: '', moduleId: '' });
+        saveAndRender();
+      };
+
+      document.getElementById('btn-export-json').onclick = () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        downloadBlob(blob, 'mango_biz_v1_plan.json');
+      };
+      document.getElementById('json-import').onchange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(reader.result);
+            Object.assign(state, imported);
+            saveAndRender();
+          } catch (err) { alert('Invalid JSON file.'); }
+        };
+        reader.readAsText(file);
+      };
+      document.getElementById('btn-export-csv').onclick = exportCSV;
+      document.getElementById('btn-reset').onclick = () => { localStorage.removeItem(STORAGE_KEY); location.reload(); };
+    }
+
+    function exportCSV() {
+      const rows = [];
+      rows.push(['Section','Type','Name','Status','Completion','Notes','Owner','Effort','Blocker','ModuleId']);
+
+      state.implementationStatus.apps.forEach(app => {
+        rows.push(['Apps','App',app.name,app.status,app.completion,'', '', '', '', '']);
+      });
+
+      state.domains.forEach(domain => {
+        rows.push(['Domains','Domain',domain.name,domain.status,domain.completion,domain.description,'', '', '', '']);
+        domain.modules.forEach(m => {
+          rows.push(['Domains','Module',`${domain.name} / ${m.id} ${m.name}`,m.status,m.completion,m.notes,'', '', '', m.id]);
+        });
+      });
+
+      state.tasks.forEach(t => {
+        rows.push(['Tasks',t.priority,t.title,t.status,t.completion,'',t.owner,t.effort,t.blocker || '',t.moduleId || '']);
+      });
+
+      state.ecosystem.forEach(dep => {
+        rows.push(['Ecosystem','Dependency',dep.product,dep.status,'',dep.notes,'', '', '', '']);
+      });
+
+      const csv = rows.map(r => r.map(cell => `"${String(cell).replace(/"/g,'""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      downloadBlob(blob, 'mango_biz_v1_plan.csv');
+    }
+
+    function downloadBlob(blob, filename) {
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+
+    function saveAndRender() {
+      saveState();
+      renderAll();
+    }
+
+    function renderAll() {
+      updateBadges();
+      renderStatus();
+      renderDomains();
+      renderTasks();
+      renderMapping();
+      renderEcosystem();
+      renderTimeline();
+      renderDeepDive();
+      renderManage();
+    }
+
+    const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+    const panels = Array.from(document.querySelectorAll('.tab-panel'));
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const id = btn.dataset.tab;
+        panels.forEach(p => p.classList.toggle('hidden', p.id !== id));
+      });
+    });
+  </script>
+</body>
+</html>

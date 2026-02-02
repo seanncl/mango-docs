@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final POD: Checkout Module Improvements</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .header .meta {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .meta-item {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .executive-summary {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .executive-summary h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .key-findings {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .finding-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .finding-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .finding-card.implemented {
+            border-top: 4px solid #28a745;
+        }
+        
+        .finding-card.wiring {
+            border-top: 4px solid #ffc107;
+        }
+        
+        .finding-card.enhancement {
+            border-top: 4px solid #17a2b8;
+        }
+        
+        .finding-card.new {
+            border-top: 4px solid #dc3545;
+        }
+        
+        .finding-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .finding-card .count {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .phase {
+            margin: 40px 0;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .phase-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        .phase h2 {
+            color: #333;
+            font-size: 1.5rem;
+        }
+        
+        .story {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            margin: 20px 0;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .story-header {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .story-id {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .story h3 {
+            color: #333;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .story-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .story-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .badge {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .badge-priority {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .badge-effort {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .badge-new {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .story-content {
+            padding: 20px;
+        }
+        
+        .current-state {
+            background: #e7f3ff;
+            border-left: 4px solid #0066cc;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .work-needed {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .acceptance-criteria {
+            margin-top: 20px;
+        }
+        
+        .acceptance-criteria h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        .acceptance-criteria ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .acceptance-criteria li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .acceptance-criteria li:before {
+            content: "☐";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+        
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .summary-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .summary-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .summary-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .summary-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .total-row {
+            background: #e9ecef !important;
+            font-weight: bold;
+        }
+        
+        .removed-section {
+            background: #fff5f5;
+            border: 1px solid #feb2b2;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+        
+        .removed-section h2 {
+            color: #c53030;
+            margin-bottom: 15px;
+        }
+        
+        .removed-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .removed-table th {
+            background: #fc8181;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .removed-table td {
+            padding: 12px;
+            border-bottom: 1px solid #feb2b2;
+        }
+        
+        .code {
+            background: #2d3748;
+            color: #68d391;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.9rem;
+        }
+        
+        .architecture-note {
+            background: #e6fffa;
+            border: 1px solid #81e6d9;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        
+        .architecture-note h3 {
+            color: #234e52;
+            margin-bottom: 15px;
+        }
+        
+        .architecture-note pre {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .footer {
+            background: #2d3748;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .footer p {
+            opacity: 0.8;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .header {
+                background: #667eea !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .header .meta {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .phase {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🏁 Final POD: Checkout Module Improvements</h1>
+            <p class="subtitle">Optimized Product Requirements Document</p>
+            <div class="meta">
+                <div class="meta-item">📱 Mango POS Store App</div>
+                <div class="meta-item">🔀 Branch: ralph/checkout-features</div>
+                <div class="meta-item">📅 February 1, 2026</div>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="executive-summary">
+                <h2>📊 Executive Summary</h2>
+                <p>After comprehensive codebase analysis, <strong>15 stories from the original PRD are redundant</strong> as the features already exist in substantial or complete form. The original 40-story PRD has been optimized to <strong>20 stories</strong> (plus 5 gap stories).</p>
+            </div>
+
+            <div class="key-findings">
+                <div class="finding-card implemented">
+                    <div class="count">15</div>
+                    <h3>✅ Already Implemented</h3>
+                    <p>Tip display, Split payments, Cash change, Gift card redemption, Mango Pad MQTT, Offline queue, Price variance, Commission preview</p>
+                </div>
+                <div class="finding-card wiring">
+                    <div class="count">5</div>
+                    <h3>🔌 Needs Wiring</h3>
+                    <p>Refund/Void dialogs, Sell gift card, Reward points redemption, Coupon validation, Cash drawer trigger</p>
+                </div>
+                <div class="finding-card enhancement">
+                    <div class="count">4</div>
+                    <h3>⚡ Needs Enhancement</h3>
+                    <p>Manual tip editing, NFC progress states, Analytics events, Receipt actions</p>
+                </div>
+                <div class="finding-card new">
+                    <div class="count">6</div>
+                    <h3>🆕 New Features</h3>
+                    <p>Fiserv integration, Receipt preferences, Loyalty points, Transaction history, Payment sounds, Gap features</p>
+                </div>
+            </div>
+
+            <h2 style="margin: 40px 0 20px; color: #333;">📋 Implementation Phases</h2>
+
+            <!-- Phase 1 -->
+            <div class="phase">
+                <div class="phase-header">
+                    <div class="phase-number">1</div>
+                    <h2>Quick Wins (Backend Wiring Only)</h2>
+                </div>
+                <p><em>These stories require only connecting existing UI to Redux thunks - no new components needed.</em></p>
+
+                <div class="story">
+                    <div class="story-header">
+                        <span class="story-id">US-001</span>
+                        <h3>Wire RefundVoidDialog to Backend</h3>
+                        <div class="story-meta">
+                            <span><span class="badge badge-priority">Priority: 1</span></span>
+                            <span><span class="badge badge-effort">Effort: 2 hours</span></span>
+                            <span>Files: <span class="code">RefundVoidDialog.tsx</span>, <span class="code">transactionsSlice.ts</span></span>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="current-state">
+                            <strong>Current State:</strong> UI is complete with refund/void flows, reason codes, partial refund selection
+                        </div>
+                        <div class="work-needed">
+                            <strong>Work Needed:</strong> Connect <span class="code">onRefund</span> and <span class="code">onVoid</span> callbacks to <span class="code">refundTransactionInSupabase</span> and <span class="code">voidTransactionInSupabase</span> thunks
+                        </div>
+                        <div class="acceptance-criteria">
+                            <h4>Acceptance Criteria:</h4>
+                            <ul>
+                                <li>Clicking "Process Refund" calls <span class="code">refundTransactionInSupabase</span> with correct params</li>
+                                <li>Clicking "Void Transaction" calls <span class="code">voidTransactionInSupabase</span> with reason</li>
+                                <li>Show loading state during API call</li>
+                                <li>Show success/error toast on completion</li>
+                                <li>24-hour void window validation already implemented in thunk</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story">
+                    <div class="story-header">
+                        <span class="story-id">US-002</span>
+                        <h3>Wire SellGiftCardModal to Create Gift Card</h3>
+                        <div class="story-meta">
+                            <span><span class="badge badge-priority">Priority: 2</span></span>
+                            <span><span class="badge badge-effort">Effort: 3 hours</span></span>
+                            <span>Files: <span class="code">SellGiftCardModal.tsx</span>, <span class="code">giftCardOperations.ts</span></span>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="current-state">
+                            <strong>Current State:</strong> Complete UI for selling gift cards with delivery options, discount, physical/digital modes
+                        </div>
+                        <div class="work-needed">
+                            <strong>Work Needed:</strong> Wire <span class="code">onAddToTicket</span> callback to actually create gift card via <span class="code">dataService.giftCards.issue()</span>
+                        </div>
+                        <div class="acceptance-criteria">
+                            <h4>Acceptance Criteria:</h4>
+                            <ul>
+                                <li>Create gift card record in database on sale</li>
+                                <li>Generate unique code for digital cards</li>
+                                <li>Activate physical card with scanned code</li>
+                                <li>Deduct from inventory if physical card</li>
+                                <li>Send email/SMS if delivery method selected</li>
+                                <li>Add gift card sale as line item to ticket</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story">
+                    <div class="story-header">
+                        <span class="story-id">US-003</span>
+                        <h3>Wire RewardPointsRedemption to Client API</h3>
+                        <div class="story-meta">
+                            <span><span class="badge badge-priority">Priority: 3</span></span>
+                            <span><span class="badge badge-effort">Effort: 3 hours</span></span>
+                            <span>Files: <span class="code">RewardPointsRedemption.tsx</span>, <span class="code">clientDataService.ts</span></span>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="current-state">
+                            <strong>Current State:</strong> Full UI with slider, quick redeem buttons, tier display, conversion preview
+                        </div>
+                        <div class="work-needed">
+                            <strong>Work Needed:</strong> Wire <span class="code">onApplyPoints</span> to call client API to deduct points; handle error states
+                        </div>
+                        <div class="acceptance-criteria">
+                            <h4>Acceptance Criteria:</h4>
+                            <ul>
+                                <li>Deduct points from client balance on apply</li>
+                                <li>Validate client has sufficient points before applying</li>
+                                <li>Show error if API call fails</li>
+                                <li>Add points redemption as discount line item</li>
+                                <li>Restore points if transaction cancelled</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story">
+                    <div class="story-header">
+                        <span class="story-id">US-004</span>
+                        <h3>Implement Cash Drawer Trigger</h3>
+                        <div class="story-meta">
+                            <span><span class="badge badge-priority">Priority: 4</span></span>
+                            <span><span class="badge badge-effort">Effort: 2 hours</span></span>
+                            <span>Files: <span class="code">cashDrawerService.ts</span> (NEW), <span class="code">PaymentMethodSelector.tsx</span></span>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="current-state">
+                            <strong>Current State:</strong> <span class="code">deviceSettingsService</span> has cashDrawer config, no trigger service
+                        </div>
+                        <div class="work-needed">
+                            <strong>Work Needed:</strong> Create service to trigger cash drawer via USB/Bluetooth for supported devices
+                        </div>
+                        <div class="acceptance-criteria">
+                            <h4>Acceptance Criteria:</h4>
+                            <ul>
+                                <li>Create <span class="code">cashDrawerService.ts</span> with <span class="code">open()</span> method</li>
+                                <li>Support Epson ePOS SDK for network drawers</li>
+                                <li>Support WebUSB for direct-connected drawers</li>
+                                <li>Trigger on cash payment completion</li>
+                                <li>Gracefully skip if no drawer configured</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story">
+                    <div class="story-header">
+                        <span class="story-id">US-005</span>
+                        <h3>Wire Coupon Validation to Backend</h3>
+                        <div class="story-meta">
+                            <span><span class="badge badge-priority">Priority: 5</span></span>
+                            <span><span class="badge badge-effort">Effort: 4 hours</span></span>
+                            <span>Files: <span class="code">CouponEntry.tsx</span>, <span class="code">couponDataService.ts</span> (NEW)</span>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="current-state">
+                            <strong>Current State:</strong> UI complete with mock coupon data (SAVE10, SAVE20, etc.)
+                        </div>
+                        <div class="work-needed">
+                            <strong>Work Needed:</strong> Replace mock with real API validation; enforce usage limits
+                        </div>
+                        <div class="acceptance-criteria">
+                            <h4>Acceptance Criteria:</h4>
+                            <ul>
+                                <li>Create <span class="code">couponDataService.ts</span> with <span class="code">validate(code)</span> method</li>
+                                <li>Check coupon exists, not expired, usage limit not exceeded</li>
+                                <li>Support percentage and fixed amount discounts</li>
+                                <li>Validate minimum purchase requirements</li>
+                                <li>Show validation errors inline</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 2 -->
+            <div class="phase">
+                <div class="phase-header">
+                    <div class="phase-number">2</div>
+                    <h2>Enhancements (Modify Existing Components)</h2>
+                </div>
+                <p><em>These stories enhance existing functionality with new UI/UX capabilities.</em></p>
+
+                <div class="story">
+                    <div class="story-header">
+                        <span class="story-id">US-006</span>
+                        <h3>Add Manual Tip Distribution Editing</h3>
+                        <div class="story-meta">
+                            <span><span class="badge badge-priority">Priority: 6</span></span>
+                            <span><span class="badge badge-effort">Effort: 4 hours</span></span>
+                            <span>Files: <span class="code">TipSection.tsx</span>, <span class="code">usePaymentModal.ts</span></span>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="current-state">
+                            <strong>Current State:</strong> Auto-distribute (proportional) and Equal Split exist
+                        </div>
+                        <div class="work-needed">
+                            <strong>Work Needed:</strong> Add "Edit" mode with per-staff input fields
+                        </div>
+                        <div class="acceptance-criteria">
+                            <h4>Acceptance Criteria:</h4>
+                            <ul>
+                                <li>Add "Edit" button next to distribution display</li>
+                                <li>In edit mode: show input field for each staff member's tip amount</li>
+                                <li>Validate sum equals total tip amount (show error if not)</li>
+                                <li>Save/Cancel buttons for edit mode</li>
+                                <li>Pre-populate with current distribution values</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story">
+                    <div class="story-header">
+                        <span class="story-id">US-007</span>
+                        <h3>Add NFC Payment Progress States</h3>
+                        <div class="story-meta">
+                            <span><span class="badge badge-priority">Priority: 7</span></span>
+                            <span><span class="badge badge-effort">Effort: 4 hours</span></span>
+                            <span>Files: <span class="code">ProcessingOverlay.tsx</span>, <span class="code">usePaymentModal.ts</span></span>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="current-state">
+                            <strong>Current State:</strong> Simple <span class="code">isProcessing: boolean</span> state
+                        </div>
+                        <div class="work-needed">
+                            <strong>Work Needed:</strong> Add granular NFC states with visual feedback
+                        </div>
+                        <div class="acceptance-criteria">
+                            <h4>Acceptance Criteria:</h4>
+                            <ul>
+                                <li>Define NFC states: <span class="code">idle</span>, <span class="code">waiting_card</span>, <span class="code">card_detected</span>, <span class="code">processing</span>, <span class="code">approved</span>, <span class="code">declined</span></li>
+                                <li>Update ProcessingOverlay to show state-specific UI</li>
+                                <li>Add card tap animation for <span class="code">waiting_card</span> state</li>
+                                <li>Add checkmark animation for <span class="code">approved</span> state</li>
+                                <li>Add error display for <span class="code">declined</span> state</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story">
+                    <div class="story-header">
+                        <span class="story-id">US-008</span>
+                        <h3>Enhance Receipt Actions in CompletionSection</h3>
+                        <div class="story-meta">
+                            <span><span class="badge badge-priority">Priority: 8</span></span>
+                            <span><span class="badge badge-effort">Effort: 3 hours</span></span>
+                            <span>Files: <span class="code">CompletionSection.tsx</span>, receipt services</span>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="current-state">
+                            <strong>Current State:</strong> Only "View Receipt" button exists
+                        </div>
+                        <div class="work-needed">
+                            <strong>Work Needed:</strong> Add Print, Email, SMS buttons with proper data passing
+                        </div>
+                        <div class="acceptance-criteria">
+                            <h4>Acceptance Criteria:</h4>
+                            <ul>
+                                <li>Add Print button (uses browser/Electron print API)</li>
+                                <li>Add Email button with email input modal</li>
+                                <li>Add SMS button with phone input modal</li>
+                                <li>Pass full receipt data: business info, items, payments, tip breakdown</li>
+                                <li>Show loading/success states for each action</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story">
+                    <div class="story-header">
+                        <span class="story-id">US-009</span>
+                        <h3>Create Checkout Analytics Service</h3>
+                        <div class="story-meta">
+                            <span><span class="badge badge-priority">Priority: 9</span></span>
+                            <span><span class="badge badge-effort">Effort: 4 hours</span></span>
+                            <span>Files: <span class="code">checkoutEvents.ts</span> (NEW), <span class="code">usePaymentModal.ts</span></span>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="current-state">
+                            <strong>Current State:</strong> Sentry breadcrumbs + auditLogger exist
+                        </div>
+                        <div class="work-needed">
+                            <strong>Work Needed:</strong> Create dedicated analytics service with structured events
+                        </div>
+                        <div class="acceptance-criteria">
+                            <h4>Acceptance Criteria:</h4>
+                            <ul>
+                                <li>Create <span class="code">checkoutEvents.ts</span> with event types: <span class="code">checkout_started</span>, <span class="code">tip_selected</span>, <span class="code">payment_method_selected</span>, <span class="code">payment_completed</span>, <span class="code">checkout_abandoned</span>, <span class="code">pad_checkout_initiated</span></li>
+                                <li>Fire events at appropriate points in payment flow</li>
+                                <li>Include metadata: ticket value, payment methods, timing</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 3 -->
+            <div class="phase">
+                <div class="phase-header">
+                    <div class="phase-number">3</div>
+                    <h2>New Features (Build from Scratch)</h2>
+                </div>
+                <p><em>These stories require new components/services.</em></p>
+
+                <div class="story">
+                    <div class="story-header">
+                        <span class="story-id">US-010</span>
+                        <h3>Create Fiserv TTP Integration</h3>
+                        <div class="story-meta">
+                            <span><span class="badge badge-priority">Priority: 10</span></span>
+                            <span><span class="badge badge-effort">Effort: 16 hours</span></span>
+                            <span>Files: <span class="code">fiservTypes.ts</span>, <span class="code">fiservProvider.ts</span>, <span class="code">fiservMock.ts</span></span>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="current-state">
+                            <strong>Current State:</strong> Only mock provider exists
+                        </div>
+                        <div class="work-needed">
+                            <strong>Work Needed:</strong> Full Fiserv Tap-to-Pay integration for iOS/Android
+                        </div>
+                        <div class="acceptance-criteria">
+                            <h4>Acceptance Criteria:</h4>
+                            <ul>
+                                <li>Create TypeScript interfaces for Fiserv TTP plugin</li>
+                                <li>Implement <span class="code">PaymentProvider</span> interface for Fiserv</li>
+                                <li>Create web mock for development</li>
+                                <li>Integrate into payment bridge for mobile platforms</li>
+                                <li>Handle tap-to-pay lifecycle: initialize, wait for tap, process, complete</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story">
+                    <div class="story-header">
+                        <span class="story-id">US-011</span>
+                        <h3>Store and Use Receipt Preference Per Client</h3>
+                        <div class="story-meta">
+                            <span><span class="badge badge-priority">Priority: 11</span></span>
+                            <span><span class="badge badge-effort">Effort: 4 hours</span></span>
+                            <span>Files: <span class="code">CompletionSection.tsx</span>, <span class="code">clientDataService.ts</span></span>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="current-state">
+                            <strong>Current State:</strong> No client preference storage for receipt delivery
+                        </div>
+                        <div class="work-needed">
+                            <strong>Work Needed:</strong> Remember last used receipt method and pre-select
+                        </div>
+                        <div class="acceptance-criteria">
+                            <h4>Acceptance Criteria:</h4>
+                            <ul>
+                                <li>Add <span class="code">preferredReceiptMethod</span> field to client profile</li>
+                                <li>Save preference when client selects receipt option</li>
+                                <li>Pre-select last used method for returning clients</li>
+                                <li>Apply preference automatically for known clients</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story">
+                    <div class="story-header">
+                        <span class="story-id">US-012</span>
+                        <h3>Award Loyalty Points on Payment Completion</h3>
+                        <div class="story-meta">
+                            <span><span class="badge badge-priority">Priority: 12</span></span>
+                            <span><span class="badge badge-effort">Effort: 4 hours</span></span>
+                            <span>Files: <span class="code">usePaymentModal.ts</span>, <span class="code">clientDataService.ts</span></span>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="current-state">
+                            <strong>Current State:</strong> No point awarding logic in completion flow
+                        </div>
+                        <div class="work-needed">
+                            <strong>Work Needed:</strong> Calculate and award points with tier multipliers on payment success
+                        </div>
+                        <div class="acceptance-criteria">
+                            <h4>Acceptance Criteria:</h4>
+                            <ul>
+                                <li>Calculate points: $1 spent = 1 base point (configurable)</li>
+                                <li>Apply tier multipliers: Bronze 1x, Silver 1.25x, Gold 1.5x</li>
+                                <li>Award points on successful payment completion</li>
+                                <li>Exclude gift card purchases from earning points</li>
+                                <li>Show points earned in completion summary</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story">
+                    <div class="story-header">
+                        <span class="story-id">US-013</span>
+                        <h3>Create Transaction History Drawer</h3>
+                        <div class="story-meta">
+                            <span><span class="badge badge-priority">Priority: 13</span></span>
+                            <span><span class="badge badge-effort">Effort: 6 hours</span></span>
+                            <span>Files: <span class="code">TransactionHistoryDrawer.tsx</span> (NEW), <span class="code">TicketHeader.tsx</span></span>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="current-state">
+                            <strong>Current State:</strong> Data service exists (<span class="code">transactions.getByDate()</span>), no UI component
+                        </div>
+                        <div class="work-needed">
+                            <strong>Work Needed:</strong> Create drawer component for viewing/reprinting transactions
+                        </div>
+                        <div class="acceptance-criteria">
+                            <h4>Acceptance Criteria:</h4>
+                            <ul>
+                                <li>List today's transactions with filters (date, payment method, staff)</li>
+                                <li>Show transaction details: items, payments, tip, time</li>
+                                <li>Reprint receipt button</li>
+                                <li>Void/refund button for eligible transactions (&lt; 24 hours)</li>
+                                <li>Add button in TicketHeader for quick access</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story">
+                    <div class="story-header">
+                        <span class="story-id">US-014</span>
+                        <h3>Add Payment Confirmation Sounds</h3>
+                        <div class="story-meta">
+                            <span><span class="badge badge-priority">Priority: 14</span></span>
+                            <span><span class="badge badge-effort">Effort: 3 hours</span></span>
+                            <span>Files: <span class="code">soundService.ts</span> (NEW), <span class="code">usePaymentModal.ts</span></span>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="current-state">
+                            <strong>Current State:</strong> Only haptic feedback exists (<span class="code">triggerHaptic()</span>)
+                        </div>
+                        <div class="work-needed">
+                            <strong>Work Needed:</strong> Add audio feedback for payment events
+                        </div>
+                        <div class="acceptance-criteria">
+                            <h4>Acceptance Criteria:</h4>
+                            <ul>
+                                <li>Create <span class="code">soundService.ts</span> with methods: <span class="code">playSuccess()</span>, <span class="code">playError()</span>, <span class="code">playTap()</span></li>
+                                <li>Play success sound on payment completion</li>
+                                <li>Play error sound on payment failure</li>
+                                <li>Play tap sound when NFC card detected</li>
+                                <li>Respect system volume/mute settings</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 4 -->
+            <div class="phase">
+                <div class="phase-header">
+                    <div class="phase-number">4</div>
+                    <h2>Polish & Verification</h2>
+                </div>
+
+                <div class="story">
+                    <div class="story-header">
+                        <span class="story-id">US-015</span>
+                        <h3>Add Offline Payment Indicator</h3>
+                        <div class="story-meta">
+                            <span><span class="badge badge-priority">Priority: 15</span></span>
+                            <span><span class="badge badge-effort">Effort: 2 hours</span></span>
+                            <span>Files: <span class="code">PaymentModal.tsx</span>, <span class="code">PaymentMethodSelector.tsx</span></span>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="current-state">
+                            <strong>Current State:</strong> Sync queue exists, may need Store App UI indicator
+                        </div>
+                        <div class="work-needed">
+                            <strong>Work Needed:</strong> Add visual indicator when operating offline
+                        </div>
+                        <div class="acceptance-criteria">
+                            <h4>Acceptance Criteria:</h4>
+                            <ul>
+                                <li>Show offline banner in PaymentModal when <span class="code">!isOnline</span></li>
+                                <li>Disable card payments when offline (cash only)</li>
+                                <li>Show "Will sync when online" message</li>
+                                <li>Display pending sync count</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story">
+                    <div class="story-header">
+                        <span class="story-id">US-016</span>
+                        <h3>Verify Pad Cancel Transaction Flow</h3>
+                        <div class="story-meta">
+                            <span><span class="badge badge-priority">Priority: 16</span></span>
+                            <span><span class="badge badge-effort">Effort: 2 hours</span></span>
+                            <span>Files: <span class="code">PadCheckoutOverlay.tsx</span>, <span class="code">mangoPadService.ts</span></span>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="current-state">
+                            <strong>Current State:</strong> Topic exists but needs verification
+                        </div>
+                        <div class="work-needed">
+                            <strong>Work Needed:</strong> Test and fix staff-side cancel UI
+                        </div>
+                        <div class="acceptance-criteria">
+                            <h4>Acceptance Criteria:</h4>
+                            <ul>
+                                <li>Clicking "Cancel Transaction" sends cancel message to Pad</li>
+                                <li>Pad receives and processes cancel command</li>
+                                <li>State properly resets on both sides</li>
+                                <li>Toast notification confirms cancellation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 5 -->
+            <div class="phase">
+                <div class="phase-header">
+                    <div class="phase-number">5</div>
+                    <h2>Gap Features (Not in Original PRD)</h2>
+                </div>
+                <p><em>These features were discovered during analysis and should be added.</em></p>
+
+                <div class="story">
+                    <div class="story-header">
+                        <span class="story-id">US-017</span>
+                        <span class="badge badge-new" style="margin-left: 10px;">NEW</span>
+                        <h3>Barcode Scanner Integration for Gift Cards</h3>
+                        <div class="story-meta">
+                            <span><span class="badge badge-priority">Priority: 17</span></span>
+                            <span><span class="badge badge-effort">Effort: 4 hours</span></span>
+                            <span>Files: <span class="code">GiftCardRedeemModal.tsx</span>, <span class="code">BarcodeScannerModal.tsx</span></span>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="current-state">
+                            <strong>Current State:</strong> "Scan" button shows "coming soon"
+                        </div>
+                        <div class="work-needed">
+                            <strong>Work Needed:</strong> Wire <span class="code">BarcodeScannerModal</span> to gift card redemption
+                        </div>
+                        <div class="acceptance-criteria">
+                            <h4>Acceptance Criteria:</h4>
+                            <ul>
+                                <li>Open <span class="code">BarcodeScannerModal</span> when scan button clicked</li>
+                                <li>Parse scanned code as gift card code</li>
+                                <li>Auto-validate scanned code</li>
+                                <li>Handle invalid/used card errors</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story">
+                    <div class="story-header">
+                        <span class="story-id">US-018</span>
+                        <span class="badge badge-new" style="margin-left: 10px;">NEW</span>
+                        <h3>Gift Card Reload Flow</h3>
+                        <div class="story-meta">
+                            <span><span class="badge badge-priority">Priority: 18</span></span>
+                            <span><span class="badge badge-effort">Effort: 6 hours</span></span>
+                            <span>Files: <span class="code">GiftCardReloadModal.tsx</span> (NEW)</span>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="current-state">
+                            <strong>Current State:</strong> <span class="code">reloadGiftCard()</span> exists in operations, no UI
+                        </div>
+                        <div class="work-needed">
+                            <strong>Work Needed:</strong> Create modal for reloading existing gift cards
+                        </div>
+                        <div class="acceptance-criteria">
+                            <h4>Acceptance Criteria:</h4>
+                            <ul>
+                                <li>Look up existing gift card by code</li>
+                                <li>Show current balance</li>
+                                <li>Input reload amount</li>
+                                <li>Process payment for reload amount</li>
+                                <li>Update gift card balance</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story">
+                    <div class="story-header">
+                        <span class="story-id">US-019</span>
+                        <span class="badge badge-new" style="margin-left: 10px;">NEW</span>
+                        <h3>Track Coupon Usage on Payment Completion</h3>
+                        <div class="story-meta">
+                            <span><span class="badge badge-priority">Priority: 19</span></span>
+                            <span><span class="badge badge-effort">Effort: 3 hours</span></span>
+                            <span>Files: <span class="code">usePaymentModal.ts</span>, coupon service</span>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="current-state">
+                            <strong>Current State:</strong> No usage tracking
+                        </div>
+                        <div class="work-needed">
+                            <strong>Work Needed:</strong> Increment usage count, enforce limits
+                        </div>
+                        <div class="acceptance-criteria">
+                            <h4>Acceptance Criteria:</h4>
+                            <ul>
+                                <li>Increment coupon usage count on successful payment</li>
+                                <li>Enforce usage limits per coupon</li>
+                                <li>Track which client used coupon</li>
+                                <li>Prevent reuse if single-use coupon</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story">
+                    <div class="story-header">
+                        <span class="story-id">US-020</span>
+                        <span class="badge badge-new" style="margin-left: 10px;">NEW</span>
+                        <h3>Add Help Requested Handler</h3>
+                        <div class="story-meta">
+                            <span><span class="badge badge-priority">Priority: 20</span></span>
+                            <span><span class="badge badge-effort">Effort: 2 hours</span></span>
+                            <span>Files: <span class="code">PadCheckoutOverlay.tsx</span></span>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <div class="current-state">
+                            <strong>Current State:</strong> Topic defined but no UI prominence
+                        </div>
+                        <div class="work-needed">
+                            <strong>Work Needed:</strong> Show prominent notification when customer requests help
+                        </div>
+                        <div class="acceptance-criteria">
+                            <h4>Acceptance Criteria:</h4>
+                            <ul>
+                                <li>Listen for <span class="code">HELP_REQUESTED</span> MQTT message</li>
+                                <li>Show prominent alert in PadCheckoutOverlay</li>
+                                <li>Play notification sound</li>
+                                <li>Dismiss when staff acknowledges</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Table -->
+            <h2 style="margin: 40px 0 20px; color: #333;">📈 Story Summary</h2>
+            <table class="summary-table">
+                <thead>
+                    <tr>
+                        <th>Phase</th>
+                        <th>Stories</th>
+                        <th>Total Effort</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Phase 1: Quick Wins</td>
+                        <td>5</td>
+                        <td>14 hours</td>
+                    </tr>
+                    <tr>
+                        <td>Phase 2: Enhancements</td>
+                        <td>4</td>
+                        <td>15 hours</td>
+                    </tr>
+                    <tr>
+                        <td>Phase 3: New Features</td>
+                        <td>5</td>
+                        <td>33 hours</td>
+                    </tr>
+                    <tr>
+                        <td>Phase 4: Polish</td>
+                        <td>2</td>
+                        <td>4 hours</td>
+                    </tr>
+                    <tr>
+                        <td>Phase 5: Gap Features</td>
+                        <td>4</td>
+                        <td>15 hours</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td>Total</td>
+                        <td>20</td>
+                        <td>81 hours (~2 weeks)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Removed Stories -->
+            <div class="removed-section">
+                <h2>🗑️ Removed Stories (Redundant)</h2>
+                <p>These stories from the original PRD are <strong>already implemented</strong> and should be removed to avoid duplicate work:</p>
+                <table class="removed-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Original Story</th>
+                            <th>Why Redundant</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>US-001</td><td>Show TipDistribution always</td><td>Already shows when tip &gt; 0 AND staff &gt; 1</td></tr>
+                        <tr><td>US-012</td><td>Implement split payment UI</td><td>Fully implemented with multiple payment methods</td></tr>
+                        <tr><td>US-013</td><td>Handle partial cash payments</td><td>Change calculation exists in usePaymentModal</td></tr>
+                        <tr><td>US-016</td><td>Wire GiftCardRedeemModal</td><td>Already calls dataService.giftCards.getByCode()</td></tr>
+                        <tr><td>US-017</td><td>Deduct gift card balance</td><td>Already calls dataService.giftCards.redeem()</td></tr>
+                        <tr><td>US-021</td><td>Wire ready_to_pay flow</td><td>MQTT topic + SendToPadButton complete</td></tr>
+                        <tr><td>US-022</td><td>Handle tip_selected message</td><td>Handler in padTransactionSlice</td></tr>
+                        <tr><td>US-023</td><td>Handle signature capture</td><td>SIGNATURE message handler exists</td></tr>
+                        <tr><td>US-024</td><td>Handle receipt_preference</td><td>RECEIPT_PREFERENCE handler exists</td></tr>
+                        <tr><td>US-025</td><td>Handle transaction_complete</td><td>TRANSACTION_COMPLETE handler exists</td></tr>
+                        <tr><td>US-026</td><td>Handle help_requested</td><td>HELP_REQUESTED topic defined</td></tr>
+                        <tr><td>US-031</td><td>Queue offline transactions</td><td>syncQueueDB with full CRUD exists</td></tr>
+                        <tr><td>US-037</td><td>Handle price variance</td><td>PriceChangeWarning + blocking exists</td></tr>
+                        <tr><td>US-038</td><td>Commission preview</td><td>useCommissionCalculation hook exists</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Architecture Notes -->
+            <div class="architecture-note">
+                <h3>🏗️ Architecture Notes</h3>
+                <p><strong>Payment Flow State Machine:</strong> The current 3-step wizard should be preserved:</p>
+                <ol style="margin: 15px 0; padding-left: 30px;">
+                    <li>Step 1: Tip selection (percentage or custom)</li>
+                    <li>Step 2: Payment processing (can loop for split payments)</li>
+                    <li>Step 3: Completion with summary</li>
+                </ol>
+                <p><strong>Backend Wiring Pattern:</strong> For all "wire to backend" stories, follow this pattern:</p>
+                <pre>// In component
+const dispatch = useAppDispatch();
+const handleAction = async (data) => {
+  const result = await dispatch(backendThunk(data));
+  if (result.meta.requestStatus === 'fulfilled') {
+    toast.success('Success');
+  } else {
+    toast.error(result.payload || 'Failed');
+  }
+};</pre>
+            </div>
+
+            <!-- Success Metrics -->
+            <div class="executive-summary" style="border-left-color: #28a745;">
+                <h2 style="color: #28a745;">✅ Success Metrics</h2>
+                <ul style="margin-top: 15px; padding-left: 25px;">
+                    <li>All 20 stories completed and tested</li>
+                    <li>No regression in existing functionality</li>
+                    <li>Payment flow completes in &lt; 3 seconds</li>
+                    <li>Offline mode works seamlessly</li>
+                    <li>Mango Pad integration stable</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>This POD supersedes the original 40-story PRD. Redundant stories have been removed, and 4 gap stories have been added based on codebase analysis.</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">© 2026 Mango POS • Optimized for Development Efficiency</p>
+        </footer>
+    </div>
+</body>
+</html>
